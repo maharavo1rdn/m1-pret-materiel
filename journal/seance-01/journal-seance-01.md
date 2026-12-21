@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées                                       | Difficulté rencontrée | Solution trouvée |
 | :---- | :----- | :------------------------------------------------------ | :-------------------- | :--------------- |
 | 21h00 | 1      | Remplissage des vides et génération des données de test |                       |                  |
-|       | 2      |                                                         |                       |                  |
+| 21h20 | 2      | Remplissage des vides avec les sections manquantes      |                       |                  |
 |       | 3      |                                                         |                       |                  |
 |       | 4      |                                                         |                       |                  |
 |       | 5      |                                                         |                       |                  |
@@ -48,7 +48,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id est l'identifiant unique qui identifie un élement HTML alors que le name sert à identifier le nom d'une donnée que l'on va envoyer au serveur lors de la soumission d'un formulaire. PHP utilisera donc name 
+
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -101,12 +102,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
-| Critère | Bootstrap | Tailwind |
-| :---- | :---- | :---- |
-| Nombre de classes sur la page liste |  |  |
-| Lisibilité du HTML |  |  |
-| Rapidité pour obtenir un premier résultat |  |  |
-| Liberté de personnalisation |  |  |
+| Critère                                   | Bootstrap | Tailwind |
+| :---------------------------------------- | :-------- | :------- |
+| Nombre de classes sur la page liste       |           |          |
+| Lisibilité du HTML                        |           |          |
+| Rapidité pour obtenir un premier résultat |           |          |
+| Liberté de personnalisation               |           |          |
 
 ---
 

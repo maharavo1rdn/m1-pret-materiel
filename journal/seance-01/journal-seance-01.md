@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-|  |  |
-| :---- | :---- |
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
-| **Durée réelle** |  |
-| **Dépôt public** |  |
+|                          |                                          |
+| :----------------------- | :--------------------------------------- |
+| **Numéro ETU**           | ETU003193                                |
+| **Nom et prénom**        | RANDRIANOROSON Mitanasoa Maharavo        |
+| **Date**                 |                                          |
+| **Durée réelle**         |                                          |
+| **Dépôt public**         |                                          |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit**       |                                          |
 
 ---
 
@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | x | ☐ |
+| Formulaire HTML | ☐ | ☐ | x | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | x | ☐ | ☐ |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | ☐ | x | ☐ | ☐ |
 
 ---
 
@@ -30,20 +30,21 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
-|  | 3 |  |  |  |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| Heure | Partie | Actions réalisées                                       | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :------------------------------------------------------ | :-------------------- | :--------------- |
+| 21h00 | 1      | Remplissage des vides et génération des données de test |                       |                  |
+|       | 2      |                                                         |                       |                  |
+|       | 3      |                                                         |                       |                  |
+|       | 4      |                                                         |                       |                  |
+|       | 5      |                                                         |                       |                  |
+|       | 6      |                                                         |                       |                  |
+|       |        |                                                         |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : Cela sert à adapter automatiquement la taille de la page selon le device utilisé(téléphone ou PC). thead sert pour l'entête du tableau alors que le tbody le corps. Elles servent donc à distinguer les différentes parties du tableau
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 

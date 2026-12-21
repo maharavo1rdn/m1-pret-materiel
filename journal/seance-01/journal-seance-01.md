@@ -30,15 +30,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                       | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :------------------------------------------------------ | :-------------------- | :--------------- |
-| 21h00 | 1      | Remplissage des vides et génération des données de test |                       |                  |
-| 21h20 | 2      | Remplissage des vides avec les sections manquantes      |                       |                  |
-|       | 3      |                                                         |                       |                  |
-|       | 4      |                                                         |                       |                  |
-|       | 5      |                                                         |                       |                  |
-|       | 6      |                                                         |                       |                  |
-|       |        |                                                         |                       |                  |
+| Heure | Partie | Actions réalisées                                       | Difficulté rencontrée                                                                   | Solution trouvée                                                          |
+| :---- | :----- | :------------------------------------------------------ | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| 21h00 | 1      | Remplissage des vides et génération des données de test |                                                                                         |                                                                           |
+| 21h20 | 2      | Remplissage des vides avec les sections manquantes      |                                                                                         |                                                                           |
+| 22h   | 3      | Embellir avec boostrap en incluant les liens            | - Navigation mal organisé<br>- Organisation du layout des label et champs du formulaire | - Consultation de la documentation de bootstrap<br>- Consultation de l'ia |
+|       | 4      |                                                         |                                                                                         |                                                                           |
+|       | 5      |                                                         |                                                                                         |                                                                           |
+|       | 6      |                                                         |                                                                                         |                                                                           |
+|       |        |                                                         |                                                                                         |                                                                           |
 
 ### Questions posées par le TP
 
@@ -63,13 +63,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
+- **Partie / niveau** :  Partie 3 niveau 2
+- **Essai seul avant le prompt** (durée, résultat) :  15 minutes, navbar qui se superpose au contenu de la page, champs dans les forms qui ne veulent pas se centrer et aussi qui ne veux pas se mettre côte à côte
+- **Prompt envoyé** :  Comment fonctionne le nav bar dans boostrap? À quoi servent les attributs mb et md sur bootstrap et comment fonctionne les row ainsi que les grid. Illustre à partir d'exemple
+- **Réponse retenue** (résumé) :  Utilisation de la classe Bootstrap form-label associée aux balises HTML <label>. Ce choix permet d'uniformiser l'espacement vertical entre l'intitulé et son champ de saisie
 - **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test côté navigateur
+- **Apprentissage** (une phrase, avec vos mots) : mb-3: margin botton pour espacer le haut de chaque champ du formulaire ainsi que de md(medium) pour la responsivité
 
 ### Échange n° 2
 

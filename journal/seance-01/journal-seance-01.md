@@ -30,15 +30,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                       | Difficulté rencontrée                                                                   | Solution trouvée                                                          |
-| :---- | :----- | :------------------------------------------------------ | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
-| 21h00 | 1      | Remplissage des vides et génération des données de test |                                                                                         |                                                                           |
-| 21h20 | 2      | Remplissage des vides avec les sections manquantes      |                                                                                         |                                                                           |
-| 22h   | 3      | Embellir avec boostrap en incluant les liens            | - Navigation mal organisé<br>- Organisation du layout des label et champs du formulaire | - Consultation de la documentation de bootstrap<br>- Consultation de l'ia |
-|       | 4      |                                                         |                                                                                         |                                                                           |
-|       | 5      |                                                         |                                                                                         |                                                                           |
-|       | 6      |                                                         |                                                                                         |                                                                           |
-|       |        |                                                         |                                                                                         |                                                                           |
+| Heure | Partie | Actions réalisées                                                      | Difficulté rencontrée                                                                   | Solution trouvée                                                          |
+| :---- | :----- | :--------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| 21h00 | 1      | Remplissage des vides et génération des données de test                |                                                                                         |                                                                           |
+| 21h20 | 2      | Remplissage des vides avec les sections manquantes                     |                                                                                         |                                                                           |
+| 22h   | 3      | Embellir avec boostrap en incluant les liens                           | - Navigation mal organisé<br>- Organisation du layout des label et champs du formulaire | - Consultation de la documentation de bootstrap<br>- Consultation de l'ia |
+| 5h40  | 4      | Consultation les différents propriétés des classes lg, md, sm, xm, ... |                                                                                         |                                                                           |
+|       | 5      |                                                                        |                                                                                         |                                                                           |
+|       | 6      |                                                                        |                                                                                         |                                                                           |
+|       |        |                                                                        |                                                                                         |                                                                           |
 
 ### Questions posées par le TP
 
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La nagivation se replie à la largeur 992px px, c'est la classe navbar navbar-expand-lg bg-body-tertiary (lg => 992 px) qui commande ce comportement.
 
 ---
 

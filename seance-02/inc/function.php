@@ -18,6 +18,15 @@ function getAllEquipementsByStatus(array $statuses): array
     return $stmt->fetchAll();
 }
 
+function getAlPretsByEquipementId(int $equipement_id): array
+{
+    global $pdo;
+
+    $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id ORDER BY date_sortie DESC');
+    $stmt->execute(['equipement_id' => $equipement_id]);
+    return $stmt->fetchAll();
+}
+
 function getEquipementById(int $id): ?array
 {
     global $pdo;

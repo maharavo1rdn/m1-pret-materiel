@@ -4,12 +4,12 @@
 | :---------------------------- | :----------------------------------------------- |
 | **Numéro ETU**                | ETU003193                                        |
 | **Nom et prénom**             | RANDRIANOROSON Mitanasoa Maharavo                |
-| **Date**                      |                                                  |
+| **Date**                      | 22 décembre                                      |
 | **Durée réelle**              |                                                  |
 | **Dépôt public**              | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`         |
 | **Dernier commit**            |                                                  |
-| **Système et version de PHP** |                                                  |
+| **Système et version de PHP** | Ubuntu 24, php 8.3                               |
 
 ---
 
@@ -29,15 +29,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées             | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :---------------------------- | :-------------------- | :--------------- |
-| 10h48 | 1      | Fonctionnement du PDO sur php |                       |                  |
-|       | 2      |                               |                       |                  |
-|       | 3      |                               |                       |                  |
-|       | 4      |                               |                       |                  |
-|       | 5      |                               |                       |                  |
-|       | 6      |                               |                       |                  |
-|       | 7      |                               |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                     | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :-------------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 10h48 | 1      | Fonctionnement du PDO sur php                                                                                         |                       |                  |
+| 11h00 | 2      | Afficher la liste des matériels, test un tableau vide([ ]), utiliser la condition pour afficher la couleur des badges |                       |                  |
+|       | 3      |                                                                                                                       |                       |                  |
+|       | 4      |                                                                                                                       |                       |                  |
+|       | 5      |                                                                                                                       |                       |                  |
+|       | 6      |                                                                                                                       |                       |                  |
+|       | 7      |                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
 
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Ce sont les mêmes choses, c'est pour raccourcir le code. (int) sert à caster la valeur en un entier afin d'éviter d'envoyer un caractère au serveur car id dans notre base de donnée est un integer
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -112,13 +112,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
+- **Partie / niveau** :  Partie 2, guidé
+- **Essai seul avant le prompt** :  5 minutes
+- **Prompt envoyé** :  à quoi sert htmlspecialchars sur php et pourquoi on l'utilise ?
+- **Réponse retenue** :  `htmlspecialchars()` **convertit les caractères spéciaux HTML en entités** afin qu'ils soient **affichés littéralement** au lieu d'être **interprétés comme du HTML** par le navigateur. C'est **la protection de référence contre les attaques XSS** (_Cross-Site Scripting_) quand on affiche une donnée dans une page HTML.
 - **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Vérification effectuée** : côté navigateur
+- **Apprentissage** : '<?php Bonjour <script>alert('piraté')</script> ?>'  est interprété comme un script au lieu d'un html pure 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -129,8 +129,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-| :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| :--------------------- | :------------ | :--------- | :--------------- |
+|                        |               |            |                  |
+|                        |               |            |                  |
 
 ---
 
@@ -172,21 +173,21 @@ Pour éviter les injections .sql (ex: '1'='1)
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-| :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Compétence                             | 1   | 2   | 3   | 4   |
+| :------------------------------------- | :-- | :-- | :-- | :-- |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐   | ☐   | ☐   | x   |
+| Connexion et requêtes avec PDO         | ☐   | ☐   | ☐   | x   |
+| Requêtes préparées                     | ☐   | ☐   | ☐   | x   |
+| Traitement d'un formulaire POST        | ☐   | ☐   | ☐   | x   |
+| Échappement et failles XSS             | ☐   | ☐   | x   | ☐   |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
 - [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
 - [ ] Tag `seance-02` créé et poussé

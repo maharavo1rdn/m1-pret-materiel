@@ -18,6 +18,19 @@ function getAllEquipementsByStatus(array $statuses): array
     return $stmt->fetchAll();
 }
 
+function searchEquipements(string $q): array
+{
+    global $pdo;
+
+    $stmt = $pdo->prepare(
+        "SELECT * FROM equipements
+            WHERE designation LIKE :q
+        ORDER BY reference"
+    );
+    $stmt->execute(['q' => '%' . $q . '%']);
+    return $stmt->fetchAll();
+}
+
 function getAlPretsByEquipementId(int $equipement_id): array
 {
     global $pdo;

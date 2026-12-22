@@ -2,7 +2,10 @@
 require_once __DIR__ . '/inc/function.php';
 
 $pdo = connecter();
-$equipements = getAllEquipements();
+$q = $_GET['q'] ?? '';
+$equipements = $q !== ''
+  ? searchEquipements($q)
+  : getAllEquipements();
 $titre = 'Prêt | Liste des équipements';
 $pageActive  = 'liste';
 require __DIR__  . '/inc/header.php';
@@ -15,6 +18,27 @@ require __DIR__  . '/inc/header.php';
     </div>
   <?php } ?>
   <div class="container py-4">
+    <form method="get" action="liste.php" class="mb-3">
+      <div class="input-group">
+        <input
+          type="search"
+          name="q"
+          class="form-control"
+          placeholder="Rechercher par désignation…"
+          value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>"
+          aria-label="Rechercher un équipement">
+        <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+        <?php if ($q !== ''): ?>
+          <a href="liste.php" class="btn btn-outline-secondary">Réinitialiser</a>
+        <?php endif; ?>
+      </div>
+      <?php if ($q !== ''): ?>
+        <small class="text-body-secondary">
+          <?= count($equipements) ?> résultat(s) pour « <?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?> »
+        </small>
+      <?php endif; ?>
+    </form>
+
     <h2 class="mb-3">Équipements</h2>
     <div class="table-responsive">
       <table class="table table-hover align-middle table-striped">

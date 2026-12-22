@@ -80,11 +80,34 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
+- **Requête avec concaténation** (copiez la ligne de code) :  $stmt = $pdo->query(
+
+        "SELECT * FROM equipements
+
+            WHERE designation LIKE '%" . $q . "%'
+
+        ORDER BY reference"
+
+    );
+- **Recherche normale** (valeur saisie et résultat) :  Cam et on a l'équipement Caméra
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+	- Requête : SELECT * FROM equipements
+			WHERE designation LIKE '%' OR '1'='1%'
+			ORDER BY reference
+	- Résultat affiché : toute la liste des équipements
+	- Le code concatène `$q` directement dans le SQL, sans requête préparée
+- **Correction appliquée** (copiez la ligne de code) :    $stmt = $pdo->prepare(
+
+        "SELECT * FROM equipements
+
+            WHERE designation LIKE :q
+
+        ORDER BY reference"
+
+    );
+
+    $stmt->execute(['q' => '%' . $q . '%']);
+- **Résultat après correction** : Aucun équipement ne correspond à la recherche ' OR '1'='1
 
 ### Expérience B : faille XSS
 

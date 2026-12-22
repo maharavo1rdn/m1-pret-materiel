@@ -31,7 +31,7 @@ function searchEquipements(string $q): array
     return $stmt->fetchAll();
 }
 
-function getAlPretsByEquipementId(int $equipement_id): array
+function getAllPretsByEquipementId(int $equipement_id): array
 {
     global $pdo;
 
@@ -39,7 +39,16 @@ function getAlPretsByEquipementId(int $equipement_id): array
     $stmt->execute(['equipement_id' => $equipement_id]);
     return $stmt->fetchAll();
 }
+function getPretEnCoursByEquipementId(int $equipement_id): ?array
+{
+    global $pdo;
 
+    $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id AND date_retour_effective IS NULL ORDER BY date_sortie DESC LIMIT 1');
+    $stmt->execute(['equipement_id' => $equipement_id]);
+    $pret = $stmt->fetch();
+
+    return $pret ?: null;
+}
 function getEquipementById(int $id): ?array
 {
     global $pdo;
@@ -83,6 +92,46 @@ function addPret(string $emprunteur, string $email, int $equipement_id, string $
             $pdo->rollBack();
         };
         throw new Exception("Erreur lors de l'ajout du prêt : " . $th->getMessage(), 0, $th);
-        
+    }
+}
+function retournerPret(int $equipement_id, string $date_retour_effective): bool
+{
+    global $pdo;
+    $pret = getPretEnCoursByEquipementId($equipement_id);
+    $pret_id = $pret['id'] ?? null;
+    if ($pret_id == null)
+        throw new Exception("Erreur lors du retour du prêt");
+
+    try {
+        $pdo->beginTransaction();
+        $stmtUpdatePret = $pdo->prepare(
+            'UPDATE prets SET date_retour_effective = :date_retour WHERE id = :id AND date_retour_effective IS NULL'
+        );
+        $stmtUpdatePret->execute([
+            ':date_retour' => $date_retour_effective,
+            ':id'          => $pret_id,
+        ]);
+        if ($stmtUpdatePret->rowCount() === 0) {
+            $pdo->rollBack();
+            return false;
+        }
+        $stmtUpdateEquipement = $pdo->prepare(
+            'UPDATE equipements SET etat = :etat WHERE id = :id'
+        );
+        $stmtUpdateEquipement->execute([
+            ':etat' => 'Disponible',
+            ':id'   => $equipement_id,
+        ]);
+        if ($stmtUpdateEquipement->rowCount() === 0) {
+            $pdo->rollBack();
+            return false;
+        }
+        $pdo->commit();
+        return true;
+    } catch (\Throwable $th) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        };
+        throw new Exception("Erreur lors du retour du prêt : " . $th->getMessage(), 0, $th);
     }
 }

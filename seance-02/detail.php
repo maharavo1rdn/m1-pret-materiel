@@ -29,7 +29,7 @@ if ($equipement == null || $id <= 0) {
         exit;
     }
 } else {
-    $prets = getAlPretsByEquipementId($id);
+    $prets = getAllPretsByEquipementId($id);
 }
 $titre = "Prêt de matériel | Détails de l'équipement " . $equipement['reference'];
 $pageActive  = 'detail';

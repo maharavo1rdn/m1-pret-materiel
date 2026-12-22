@@ -129,7 +129,10 @@ Container centre le contenu tandis que container-fluid occupe 100 % de la place 
 
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
 Le dernier fichier css inclus dans la balise est priorité, <link href='bootstrap'/> puis <link href='style'> alors style est priorité
+
 **6\. Intérêt et coût d'un framework CSS**
+évite de réécrire un long fichier css, gain de temps
+Pour bootstrap, les classes ne sont pas personnalisables mais sont figés et demande d'écrire un fichier style .css pour modifier le style
 
 ---
 
@@ -160,4 +163,4 @@ Le dernier fichier css inclus dans la balise est priorité, <link href='bootstra
 - [x] Journal placé dans `journal/seance-01/` du dépôt public  
 - [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
 - [x] Sources placées dans `seance-01/`, commits poussés  
-- [ ] Tag `seance-01` créé et poussé
+- [x] Tag `seance-01` créé et poussé

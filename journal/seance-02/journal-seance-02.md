@@ -29,21 +29,21 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :---------------- | :-------------------- | :--------------- |
-|       | 1      |                   |                       |                  |
-|       | 2      |                   |                       |                  |
-|       | 3      |                   |                       |                  |
-|       | 4      |                   |                       |                  |
-|       | 5      |                   |                       |                  |
-|       | 6      |                   |                       |                  |
-|       | 7      |                   |                       |                  |
+| Heure | Partie | Actions réalisées             | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :---------------------------- | :-------------------- | :--------------- |
+| 10h48 | 1      | Fonctionnement du PDO sur php |                       |                  |
+|       | 2      |                               |                       |                  |
+|       | 3      |                               |                       |                  |
+|       | 4      |                               |                       |                  |
+|       | 5      |                               |                       |                  |
+|       | 6      |                               |                       |                  |
+|       | 7      |                               |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : `php init.php` lancé une première fois crée le fichier `pret.sqlite` tandis que lancé un deuxième fois la base existe pas le fichier n'est plus créé. Par contre à chaque exécution il supprime les tables et les recrée. `PDO::ERRMODE_EXCEPTION` dit au code de renvoyer une exception en cas d'erreur .sql pour les requêtes en base de donnée. Le fichier .sqlite n'est pas versionné pour ne pas divulguer la base de données au grand public mais que cela reste en privé
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
+- **Partie / niveau** :  Partie 1, guidé
 - **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
+- **Prompt envoyé** :  Comment fonctionne la connection avec base de données sqlite sur php en utilisant PDO
+- **Réponse retenue** (résumé) :  PDO(datasourcename) ici sqlite:/../data/pret.sqlite
 - **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  documentation php
+- **Apprentissage** (une phrase, avec vos mots) : lors d'une execption pour une requête sql, on a une exception pour `ERRMODE_EXCEPTION`(à faire dans un try/catch), PDO::FETCH_ASSOC est un attribut qui permet de dire que lors d'un requete on retourne un tableau associatif
 
 ### Échange n° 2
 
@@ -146,8 +146,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+GET est utilisé pour la liste et pour les détails tandis que POST pour les formulaires. Lors du GET, on voit les attributs sur l'url mais pas pour les POST
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+Pour éviter les injections .sql (ex: '1'='1)
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
 

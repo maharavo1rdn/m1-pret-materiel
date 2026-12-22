@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
       $ok = addPret($emprunteur, $email, $equipement, $date_sortie, $date_retour, $remarques);
       if ($ok) {
-        header('Location: liste.php?success=1');
+        header('Location: detail.php?id=' . $equipement . '&success=1');
         exit;
       } else
         $errors[] = 'Impossible d\'enregistrer le prêt. L\'équipement n\'est peut-être plus disponible.';

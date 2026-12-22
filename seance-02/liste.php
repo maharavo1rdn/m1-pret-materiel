@@ -98,7 +98,9 @@ $equipements = getAllEquipements();
                       <?= htmlspecialchars($eq['etat']) ?></span></td>
                   <td>
                     <a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a>
-                    <a class="btn btn-sm btn-outline-success" href="formulaire.php?equipement_id=<?= (int) $eq['id'] ?>">Emprunter</a>
+                    <?php if ($eq['etat'] === 'Disponible') { ?>
+                      <a class="btn btn-sm btn-outline-success" href="formulaire.php?equipement_id=<?= (int) $eq['id'] ?>">Emprunter</a>
+                    <?php } ?>
                   </td>
                 </tr>
               <?php } ?>

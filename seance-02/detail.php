@@ -33,6 +33,7 @@ if ($equipement == null || $id <= 0) {
 }
 $titre = "Prêt de matériel | Détails de l'équipement " . $equipement['reference'];
 $pageActive  = 'detail';
+require __DIR__  . '/inc/header.php';
 ?>
 <main class="container py-4">
     <?php if (isset($_GET['success']) && $_GET['success'] === '1') { ?>

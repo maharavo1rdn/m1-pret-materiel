@@ -1,14 +1,15 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-|                          |                                          |
-| :----------------------- | :--------------------------------------- |
-| **Numéro ETU**           | ETU003193                                |
-| **Nom et prénom**        | RANDRIANOROSON Mitanasoa Maharavo        |
-| **Date**                 |                                          |
-| **Durée réelle**         |                                          |
-| **Dépôt public**         |                                          |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit**       |                                          |
+|                          |                                                  |
+| :----------------------- | :----------------------------------------------- |
+| **Numéro ETU**           | ETU003193                                        |
+| **Nom et prénom**        | RANDRIANOROSON Mitanasoa Maharavo                |
+| **Date**                 | 21-22 décembre                                   |
+| **Durée réelle**         | 3 heures                                         |
+| **Dépôt public**         | https://github.com/maharavo1rdn/m1-pret-materiel |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`         |
+| **Dernier commit**       | # 2f18742                                        |
+|                          |                                                  |
 
 ---
 

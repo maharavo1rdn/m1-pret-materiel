@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 
@@ -65,38 +72,28 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>VP-001</td>
-              <td>Vidéoprojecteur Epson EB-X06</td>
-              <td><span class="badge text-bg-success">Disponible</span></td>
-              <td>
-                <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-              </td>
-            </tr>
-            <tr>
-              <td>CB-004</td>
-              <td>Câble HDMI 2.0 Haute Vitesse (3m)</td>
-              <td><span class="badge text-bg-warning">Prêté</span></td>
-              <td>
-                <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-              </td>
-            </tr>
-            <tr>
-              <td>EC-012</td>
-              <td>Écran PC Dell UltraSharp 24"</td>
-              <td><span class="badge text-bg-danger">En panne</span></td>
-              <td>
-                <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-              </td>
-            </tr>
-            <tr>
-              <td>PC-008</td>
-              <td>Ordinateur portable Lenovo ThinkPad T14</td>
-              <td><span class="badge text-bg-success">Disponible</span></td>
-              <td>
-                <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a>
-              </td>
-            </tr>
+            <?php if (empty($equipements)) { ?>
+              <tr>
+                <td colspan="4" class="text-center text-body-secondary">Aucun équipement enregistré</td>
+              </tr>
+            <?php } else { ?>
+              <?php foreach ($equipements as $eq) { ?>
+                <tr>
+                  <td><?= htmlspecialchars($eq['reference']) ?></td>
+                  <td><?= htmlspecialchars($eq['designation']) ?></td>
+                  <td><span class="
+                  <?php if ($eq['etat'] === 'Disponible') { ?>
+                    <?= 'badge text-bg-success' ?>
+                  <?php } elseif ($eq['etat'] === 'Prêté') { ?>
+                    <?= 'badge text-bg-warning' ?>
+                  <?php } else { ?>
+                    <?= 'badge text-bg-danger' ?>
+                    <?php } ?>">
+                      <?= htmlspecialchars($eq['etat']) ?></span></td>
+                  <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                </tr>
+              <?php } ?>
+            <?php } ?>
           </tbody>
         </table>
       </div>

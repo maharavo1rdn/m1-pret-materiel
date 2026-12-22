@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 $titre = "Nouveau prêt | Prêt de matériel";
+$pageActive  = 'formulaire';
 require __DIR__  . '/inc/header.php';
 ?>
 

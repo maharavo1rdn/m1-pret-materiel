@@ -32,7 +32,7 @@ if ($equipement == null || $id <= 0) {
     $prets = getAlPretsByEquipementId($id);
 }
 $titre = "Prêt de matériel | Détails de l'équipement " . $equipement['reference'];
-require __DIR__  . '/inc/header.php';
+$pageActive  = 'detail';
 ?>
 <main class="container py-4">
     <?php if (isset($_GET['success']) && $_GET['success'] === '1') { ?>

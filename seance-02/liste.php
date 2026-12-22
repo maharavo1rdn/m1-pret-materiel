@@ -4,7 +4,7 @@ require_once __DIR__ . '/inc/function.php';
 $pdo = connecter();
 $equipements = getAllEquipements();
 $titre = 'Prêt | Liste des équipements';
-
+$pageActive  = 'liste';
 require __DIR__  . '/inc/header.php';
 ?>
 <main>

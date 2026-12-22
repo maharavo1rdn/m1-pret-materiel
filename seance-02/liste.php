@@ -1,8 +1,8 @@
 <?php
-require __DIR__ . '/inc/db.php';
+require_once __DIR__ . '/inc/function.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$equipements = getAllEquipements();
 ?>
 
 <!DOCTYPE html>
@@ -59,6 +59,12 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
     </nav>
   </header>
   <main>
+    <?php if (isset($_GET['success']) && $_GET['success'] === '1') { ?>
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        Le prêt a bien été enregistré.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+      </div>
+    <?php } ?>
     <div class="container py-4">
       <h2 class="mb-3">Équipements</h2>
       <div class="table-responsive">
@@ -90,7 +96,10 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                     <?= 'badge text-bg-danger' ?>
                     <?php } ?>">
                       <?= htmlspecialchars($eq['etat']) ?></span></td>
-                  <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                  <td>
+                    <a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a>
+                    <a class="btn btn-sm btn-outline-success" href="formulaire.php?equipement_id=<?= (int) $eq['id'] ?>">Emprunter</a>
+                  </td>
                 </tr>
               <?php } ?>
             <?php } ?>

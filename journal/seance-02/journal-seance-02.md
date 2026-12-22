@@ -29,15 +29,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                     | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :-------------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
-| 10h48 | 1      | Fonctionnement du PDO sur php                                                                                         |                       |                  |
-| 11h00 | 2      | Afficher la liste des matériels, test un tableau vide([ ]), utiliser la condition pour afficher la couleur des badges |                       |                  |
-|       | 3      |                                                                                                                       |                       |                  |
-|       | 4      |                                                                                                                       |                       |                  |
-|       | 5      |                                                                                                                       |                       |                  |
-|       | 6      |                                                                                                                       |                       |                  |
-|       | 7      |                                                                                                                       |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                           | Difficulté rencontrée                                                                                                                    | Solution trouvée                                                                 |
+| :---- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| 10h48 | 1      | Fonctionnement du PDO sur php                                                                                                                                                                                                                                                                               |                                                                                                                                          |                                                                                  |
+| 11h00 | 2      | Afficher la liste des matériels, test un tableau vide([ ]), utiliser la condition pour afficher la couleur des badges                                                                                                                                                                                       |                                                                                                                                          |                                                                                  |
+| 13h00 | 3      | - écrire un fichier pour mettre tous les fonctions: liste tous les équipements disponibles, get un équipement par id, ajouter un prêt et updat le statut du prêt dans une seule transaction<br>- écrire les différents contrôles<br>- traitement du formulaire et affichage des messages d'erreur ou succès | - une seule page qui traite à la fois formulaire et les insertions<br>- erreur à chaque fois que l'on entre dans la page des formulaires | - ajouter le contrôle des méthodes<br>- ajouter SERVER['REQUEST_METHOD'] == POST |
+|       | 4      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
+|       | 5      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
+|       | 6      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
+|       | 7      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Sans redirection, la demande de prêt sera retraité avec les mêmes valeurs saisies lors de la demande tandis que si on utilise une redirection le message de succès s'affiche toujours mais il n'y a pas de double traitement si on actualisait la page
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -65,14 +65,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3\. Tests du formulaire (partie 3\)
 
-| Test | Résultat observé | Conforme au cahier des charges ? |
-| :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Test                                                                             | Résultat observé                                                                           | Conforme au cahier des charges ? |
+| :------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- | :------------------------------- |
+| Formulaire vide                                                                  | Tous les erreurs s'affichent dans le contrôle du cahier des charges s'affichent            | oui                              |
+| E-mail invalide                                                                  | Erreur email invalide affichée                                                             | oui                              |
+| Retour antérieur à la sortie                                                     | Si la date de retour est antérieure à la date de sortie alors une erreur est affichée      | oui                              |
+| Prêt valide : prêt enregistré, état de l'équipement modifié                      | Dans la liste, l'état de l'équipement est modifié en Prêté                                 | oui                              |
+| Actualisation (F5) après enregistrement                                          | Avec une redirection, le message s'affiche toujours mais il n'y a pas de double traitement | oui                              |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Dans la liste déroulante des équipements, le matériel emprunté n'apparait plus             | oui                              |
 
 ---
 
@@ -120,8 +120,24 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : côté navigateur
 - **Apprentissage** : '<?php Bonjour <script>alert('piraté')</script> ?>'  est interprété comme un script au lieu d'un html pure 
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
 
+- **Partie / niveau** :  Partie 3, niveau 2
+- **Essai seul avant le prompt** :  20 minutes
+- **Prompt envoyé** :  Comment on fonctionne les requêtes préparées ? 
+- **Réponse retenue** :  utilisateur de execute['name'=> $name] et mettre '`:`' sur la valeur des prepared statement
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** : côté navigateur
+- **Apprentissage** : utilisé les prepared statement pour éviter des injections .sql
+### Échange n° 4
+
+- **Partie / niveau** :  Partie 3, niveau 2
+- **Essai seul avant le prompt** :  10 minutes
+- **Prompt envoyé** :  Pourquoi dès que l'on entre dans la page ils y a directement des erreurs
+- **Réponse retenue** :  à chaque fois que l'on entre dans une page c'est une requête get donc les variables POST sont toujours null
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** : côté navigateur
+- **Apprentissage** : utilisé SERVER['REQUEST_METHOD'] pour filtrer le type de méthode de la requête concernée 
 ---
 
 ## 6\. Erreurs et corrections

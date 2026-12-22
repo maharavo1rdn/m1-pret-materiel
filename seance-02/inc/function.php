@@ -1,0 +1,66 @@
+<?php
+require_once __DIR__ . '/db.php';
+
+$pdo = connecter();
+
+function getAllEquipements(): array
+{
+    global $pdo;
+
+    return $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+}
+
+function getAllEquipementsByStatus(array $statuses): array
+{
+    global $pdo;
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE etat IN (' . implode(',', array_fill(0, count($statuses), '?')) . ')');
+    $stmt->execute($statuses);
+    return $stmt->fetchAll();
+}
+
+function getEquipementById(int $id): ?array
+{
+    global $pdo;
+
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $equipement = $stmt->fetch();
+
+    return $equipement ?: null;
+}
+function addPret(string $emprunteur, string $email, int $equipement_id, string $date_sortie, string $date_retour, ?string $remarques): bool
+{
+    global $pdo;
+    try {
+        $pdo->beginTransaction();
+        $stmtUpdate = $pdo->prepare(
+            'UPDATE equipements SET etat = :etat WHERE id = :id AND etat = :dispo'
+        );
+        $stmtUpdate->execute([
+            ':etat'  => 'Prêté',
+            ':id'    => $equipement_id,
+            ':dispo' => 'Disponible',
+        ]);
+        if ($stmtUpdate->rowCount() === 0) {
+            $pdo->rollBack();
+            return false;
+        }
+        $stmtInsert = $pdo->prepare('INSERT INTO prets (emprunteur, email, equipement_id, date_sortie, date_retour_prevue, remarques) VALUES (:emprunteur, :email, :equipement_id, :date_sortie, :date_retour, :remarques)');
+        $stmtInsert->execute([
+            'emprunteur' => $emprunteur,
+            'email' => $email,
+            'equipement_id' => $equipement_id,
+            'date_sortie' => $date_sortie,
+            'date_retour' => $date_retour,
+            'remarques' => $remarques ?? null,
+        ]);
+        $pdo->commit();
+        return true;
+    } catch (\Throwable $th) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        };
+        throw new Exception("Erreur lors de l'ajout du prêt : " . $th->getMessage(), 0, $th);
+        
+    }
+}

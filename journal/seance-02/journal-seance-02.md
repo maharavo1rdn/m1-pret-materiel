@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11h00 | 2      | Afficher la liste des matériels, test un tableau vide([ ]), utiliser la condition pour afficher la couleur des badges                                                                                                                                                                                       |                                                                                                                                          |                                                                                  |
 | 13h00 | 3      | - écrire un fichier pour mettre tous les fonctions: liste tous les équipements disponibles, get un équipement par id, ajouter un prêt et updat le statut du prêt dans une seule transaction<br>- écrire les différents contrôles<br>- traitement du formulaire et affichage des messages d'erreur ou succès | - une seule page qui traite à la fois formulaire et les insertions<br>- erreur à chaque fois que l'on entre dans la page des formulaires | - ajouter le contrôle des méthodes<br>- ajouter SERVER['REQUEST_METHOD'] == POST |
 | 14h   | 4      | - fonction pour avoir tous les prets associés à un équipement<br>- gestion de la page 404 en cas d'identifiant invalide ou équipement inexistant                                                                                                                                                            |                                                                                                                                          |                                                                                  |
-| 14h15 | 5      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
+| 14h15 | 5      | Extrait header et footer en fichiers séparés, défini $titre et $pageActive avant le require, adapté le header avec ?? pour les défauts                                                                                                                                                                      |                                                                                                                                          |                                                                                  |
 |       | 6      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
 |       | 7      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse :100 lignes étaient identiques. `require`: si le fichier n'est pas trouvable alors le script s'arrête et on a une erreur qui s'affiche tandis que `include` affiche seulement un warning
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -129,6 +129,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :  
 - **Vérification effectuée** : côté navigateur
 - **Apprentissage** : utilisé les prepared statement pour éviter des injections .sql
+
 ### Échange n° 4
 
 - **Partie / niveau** :  Partie 3, niveau 2
@@ -138,6 +139,20 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :  
 - **Vérification effectuée** : côté navigateur
 - **Apprentissage** : utilisé SERVER['REQUEST_METHOD'] pour filtrer le type de méthode de la requête concernée 
+
+### Échange n° 5
+
+- **Partie / niveau** :  Partie 5, niveau 2
+- **Essai seul avant le prompt** :  10 minutes
+- **Prompt envoyé** :  Comment faire varier le titre de la page et le lien actif de la navigation selon la page, sans dupliquer le fichier header.php ?
+- **Réponse retenue** :  Définir deux variables dans chaque page avant le require header.php :
+
+    $titre = '…'; → lue par <title> dans le header
+
+    $pageActive = 'liste'; → lue par la navbar pour ajouter la classe active sur le bon lien
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** : côté navigateur
+- **Apprentissage** : require / include partagent le scope avec le fichier appelant 
 ---
 
 ## 6\. Erreurs et corrections

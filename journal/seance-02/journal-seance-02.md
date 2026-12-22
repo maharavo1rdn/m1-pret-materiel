@@ -9,7 +9,7 @@
 | **Dépôt public**              | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`         |
 | **Dernier commit**            |                                                  |
-| **Système et version de PHP** | Ubuntu 24, php 8.3                               |
+| **Système et version de PHP** | Ubuntu 24, php 8.3.6                             |
 
 ---
 
@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14h   | 4      | - fonction pour avoir tous les prets associés à un équipement<br>- gestion de la page 404 en cas d'identifiant invalide ou équipement inexistant                                                                                                                                                            |                                                                                                                                          |                                                                                  |
 | 14h15 | 5      | Extrait header et footer en fichiers séparés, défini $titre et $pageActive avant le require, adapté le header avec ?? pour les défauts                                                                                                                                                                      |                                                                                                                                          |                                                                                  |
 | 16h15 | 6      | Test avec les injections sql et les failles XSS                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
-|       | 7      |                                                                                                                                                                                                                                                                                                             |                                                                                                                                          |                                                                                  |
+| 21h40 | 7      | Retour équipement (date effective + remise `Disponible`)                                                                                                                                                                                                                                                    |                                                                                                                                          |                                                                                  |
 
 ### Questions posées par le TP
 
@@ -193,37 +193,41 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  Pour le retour : ajout de la colonne `date_retour_effective` dans `prets`, puis création de `retournerPret()` qui, dans une transaction, met à jour la date effective (condition `IS NULL` pour éviter le double retour) et repasse l'équipement à `Disponible`, avec rollback si `rowCount() === 0`. La page `retour.php` charge le prêt (404 si invalide), affiche un récap et un champ date pré-rempli à aujourd'hui, valide le format et la cohérence avec `date_sortie`, bloque si déjà clôturé, puis redirige vers `detail.php` après succès. Enfin, un lien « Retourner l'équipement » est ajouté dans `detail.php`, visible seulement si le prêt n'est pas encore rendu.
 - **Résultat** (captures dans `journal/seance-02/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : logique dupliquée, mélange contrôleur/vue
 
 ---
 
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
-GET est utilisé pour la liste et pour les détails tandis que POST pour les formulaires. Lors du GET, on voit les attributs sur l'url mais pas pour les POST
+GET est utilisé pour la liste et pour les détails tandis que POST pour les formulaires. Lors du GET, on voit les attributs sur l'url mais pas pour les POST. GET est utilisé dans la page de détails et POST utilisé pour les formulaires
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 Pour éviter les injections .sql (ex: '1'='1)
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
+htmlspecialchars sert à éviter les failles XSS c'est à dire que le navigateur interprète les caractères dans htmlspecialchars comme des textes brutes mais pas comme du code
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+Pour éviter un double traitement si on actualise la page
 
 **5\. Différence entre `include` et `require`**
+include rend un warning quand le fichier n'est pas trouvé tandis si on utilise require alors le script s'arrête et on a une exception
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
-
+- Mélange de code: logique, vue et controlleur se fait dans une seule page
+- Duplication de la logique du code: la validation des dates par exemple se fait dans deux fichiers alors que c'est le même principe
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :  différence entre include et require, requête préparé et htmlspecialchar, pdo
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  40% 
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
 - **Question à poser en début de séance 3** :
 

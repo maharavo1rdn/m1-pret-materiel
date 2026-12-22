@@ -1,8 +1,33 @@
 <?php
 require_once __DIR__ . '/inc/function.php';
-$id = $_GET['id'];
+$id = (int) $_GET['id'] ?? 0;
 $equipement = getEquipementById($id);
-if ($equipement == null) {
+if ($equipement == null || $id <= 0) {
+    if ($id <= 0 || $equipement === null) {
+        http_response_code(404);
+?>
+        <!DOCTYPE html>
+        <html lang="fr" data-bs-theme="dark">
+
+        <head>
+            <meta charset="UTF-8">
+            <title>Prêt introuvable | Prêt de matériel</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link href="css/style.css" rel="stylesheet">
+        </head>
+
+        <body>
+            <main class="container py-5 text-center">
+                <h1 class="display-4">404</h1>
+                <p class="lead">Le prêt demandé est introuvable ou l'identifiant est invalide.</p>
+                <a href="liste.php" class="btn btn-primary">Retour à la liste</a>
+            </main>
+        </body>
+
+        </html>
+<?php
+        exit;
+    }
 } else {
     $prets = getAlPretsByEquipementId($id);
 }
@@ -104,7 +129,7 @@ if ($equipement == null) {
                 <li class="text-body-secondary">Aucun prêt enregistré</li>
             <?php } else { ?>
                 <?php foreach ($prets as $pret) { ?>
-                    <li class="mb-1">• <?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($pret['date_sortie'], ENT_QUOTES, 'UTF-8') ?> → <?= htmlspecialchars($pret['date_retour_prevue'], ENT_QUOTES, 'UTF-8') ?></li>
+                    <li class="mb-1">• <?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($pret['date_sortie'], ENT_QUOTES, 'UTF-8') ?> → <?= htmlspecialchars($pret['date_retour_prevue'], ENT_QUOTES, 'UTF-8') ?> <?php if ($pret['date_retour_effective']) { ?> (retour effectif : <?= htmlspecialchars($pret['date_retour_effective'], ENT_QUOTES, 'UTF-8') ?>) <?php } ?></li>
                 <?php } ?>
             <?php } ?>
         </ul>

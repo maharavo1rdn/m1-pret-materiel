@@ -59,6 +59,12 @@ $equipements = getAllEquipements();
     </nav>
   </header>
   <main>
+    <?php if (isset($_GET['success']) && $_GET['success'] === '1') { ?>
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        Le prêt a bien été enregistré.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+      </div>
+    <?php } ?>
     <div class="container py-4">
       <h2 class="mb-3">Équipements</h2>
       <div class="table-responsive">

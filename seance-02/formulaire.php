@@ -1,3 +1,10 @@
+<?php
+require_once __DIR__ . '/inc/function.php';
+
+$equipement_id = $_GET['equipement_id'] ?? null;
+$equipements = getAllEquipementsByStatus(['Disponible']);
+
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 
@@ -54,7 +61,7 @@
   <main class="container py-4">
     <h2 class="mb-3">Nouveau prêt</h2>
 
-    <form action="#" method="post">
+    <form action="traitements/traitement_ajout_pret.php" method="post">
       <div class="mb-3">
         <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
         <input type="text" class="form-control" id="emprunteur" name="emprunteur" required />
@@ -68,12 +75,11 @@
       <div class="mb-3">
         <label for="equipement" class="form-label">Équipement</label>
         <select class="form-select" id="equipement" name="equipement">
-          <option value="VP-001">Vidéoprojecteur</option>
-          <option value="CB-004">Câble HDMI 2.0 Haute Vitesse (3m)</option>
-          <option value="EC-012">Écran PC Dell UltraSharp 24"</option>
-          <option value="PC-008">
-            Ordinateur portable Lenovo ThinkPad T14
-          </option>
+          <?php foreach ($equipements as $equipement): ?>
+            <option value="<?= htmlspecialchars($equipement['id']) ?>" <?php if ($equipement_id != null && $equipement_id == $equipement['id']) { ?> <?= 'selected' ?> <?php } ?>>
+              <?= htmlspecialchars($equipement['reference']) ?> · <?= htmlspecialchars($equipement['designation']) ?>
+            </option>
+          <?php endforeach; ?>
         </select>
       </div>
 

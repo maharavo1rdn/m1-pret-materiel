@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21h20 | 2      | Remplissage des vides avec les sections manquantes                     |                                                                                         |                                                                           |
 | 22h   | 3      | Embellir avec boostrap en incluant les liens                           | - Navigation mal organisé<br>- Organisation du layout des label et champs du formulaire | - Consultation de la documentation de bootstrap<br>- Consultation de l'ia |
 | 5h40  | 4      | Consultation les différents propriétés des classes lg, md, sm, xm, ... |                                                                                         |                                                                           |
-|       | 5      |                                                                        |                                                                                         |                                                                           |
+| 09h10 | 5      | Consultation de la documentation de boostrap                           |                                                                                         |                                                                           |
 |       | 6      |                                                                        |                                                                                         |                                                                           |
 |       |        |                                                                        |                                                                                         |                                                                           |
 
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse : La nagivation se replie à la largeur 992px px, c'est la classe navbar navbar-expand-lg bg-body-tertiary (lg => 992 px) qui commande ce comportement.
+> Réponse : La nagivation se replie à la largeur < 992px, c'est la classe navbar navbar-expand-lg bg-body-tertiary (lg => 992 px) qui commande ce comportement.
 
 ---
 
@@ -73,15 +73,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
+- **Partie / niveau** :  Partie 6: Niveau trois
+- **Essai seul avant le prompt** :  Consultation de la documentation do boostrap
+- **Prompt envoyé** :  Comment fonctionne le mode sombre dans bootstrap en utilisant data-bs-theme="dark"
+- **Réponse retenue** :   on gère mode sombre via l'attribut `data-bs-theme="dark" et un script js pour changer ce thème
 - **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Vérification effectuée** :  test en navigateur
+- **Apprentissage** :  le mode sombre Bootstrap s'active en posant data-bs-theme="dark" et un  script localStorage suffit pour basculer entre clair et sombre.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
@@ -95,10 +94,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  Consultation du documentation de bootstrap ensuite l'ia pour corriger et valider ce que l'on a fait
 - **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : à chaque page, on doit inclure le script pour basculer en mode sombre. Seul les couleurs blancs virent au noirs mais les autres couleurs ne s'adaptent pas en fonction du mode
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -114,44 +113,51 @@ Pour le défi C (Tailwind), complétez la comparaison :
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Quatre balises sémantiques de structure et leur rôle**
+- <header> En-tête de page pour titre ou nav bar
+- <nav> Regroupe les liens de navigation
+- <main> Corps de la page
+- <footer>Pied de page pour les informations concernant le société par exemple
 
 **2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+Créer un lien entre le label et l'input concernant, c'est pour cela que l'on a besoin de id
 
 **3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+à 500 px la colonne occupe toute la ligne tandis que seulement 50 % est occupé pour 900 px
 
 **4\. Différence entre `container` et `container-fluid`**
+Container centre le contenu tandis que container-fluid occupe 100 % de la place disponible
 
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
-
+Le dernier fichier css inclus dans la balise est priorité, <link href='bootstrap'/> puis <link href='style'> alors style est priorité
 **6\. Intérêt et coût d'un framework CSS**
 
 ---
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Une notion maintenant claire** :  propriété les classes bootstrap: md, mb, lg, xs, ....
+- **Une notion encore floue** :  les grilles sur bootstrap 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+- **Part du travail assistée par l'IA** (estimation en %) :  50 %
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
+| Formulaire HTML | ☐ | ☐ | x | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | x | ☐ |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
+- [x] Pages validées sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-01/` du dépôt public  
 - [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
-- [ ] Sources placées dans `seance-01/`, commits poussés  
+- [x] Sources placées dans `seance-01/`, commits poussés  
 - [ ] Tag `seance-01` créé et poussé

@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 22h   | 3      | Embellir avec boostrap en incluant les liens                           | - Navigation mal organisé<br>- Organisation du layout des label et champs du formulaire | - Consultation de la documentation de bootstrap<br>- Consultation de l'ia |
 | 5h40  | 4      | Consultation les différents propriétés des classes lg, md, sm, xm, ... |                                                                                         |                                                                           |
 | 09h10 | 5      | Consultation de la documentation de boostrap                           |                                                                                         |                                                                           |
-|       | 6      |                                                                        |                                                                                         |                                                                           |
+| 09h50 | 6      | Consultation de la documentation de bootstrap + ia                     |                                                                                         |                                                                           |
 |       |        |                                                                        |                                                                                         |                                                                           |
 
 ### Questions posées par le TP
@@ -158,6 +158,6 @@ Le dernier fichier css inclus dans la balise est priorité, <link href='bootstra
 - [x] Pages validées sans erreur  
 - [x] Numéro ETU renseigné en tête de journal  
 - [x] Journal placé dans `journal/seance-01/` du dépôt public  
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
 - [x] Sources placées dans `seance-01/`, commits poussés  
 - [ ] Tag `seance-01` créé et poussé

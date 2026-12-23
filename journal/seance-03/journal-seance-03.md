@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9h30  | 2      | Créé/complété `src/routes.php` avec les motifs regex `(\d+)` pour capturer les IDs (et rejeter `/equipements/abc`), complété `src/router.php` avec `preg_match`, `array_map('intval', …)`, `405` (méthode non autorisée) et `404` (page introuvable), réécrit `public/index.php` en simple point d'entrée (require des fichiers `src/`, chargement de `$routes`, appel à `repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes)`), créé `src/actions.php` avec des actions provisoires affichant leur nom + le paramètre reçu, et testé `/`, `/equipements`, `/equipements/3`, `/equipements/abc`, `/prets/nouveau` et `POST /equipements`. |                       |                  |
 | 10h00 | 3      | Créé `templates/layout.php` (mise en page commune avec `$contenu` et `$titre`), créé `templates/erreur.php` (page d'erreur avec icône Bootstrap et carte centrée), ajouté `vue($gabarit, $donnees, $titre)` dans `src/helpers.php` qui fait `extract($donnees, EXTR_SKIP)` → `ob_start()` → `require gabarit` → `$contenu = ob_get_clean()` → `require layout.php`, migré `liste.php` en `action_liste()` (logique) + `templates/liste.php` (HTML seul, aucun accès base), et remplacé tous les liens `.php` par `url()`.                                                                                                                             |                       |                  |
 | 11h30 | 4      | Test des différents scénarios                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                       |                  |
-|       | 5      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+| 13h   | 5      | Exposition des fichiers sensibles dans le dossiers public                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |                       |                  |
 |       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
@@ -132,6 +132,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  test
 - **Apprentissage (une phrase, avec vos mots)** : preg_match remplit $trouve avec [match complet, captures…], array_shift retire le match complet pour ne garder que les captures, array_map('intval') les cast en entiers, et ... les passe en arguments à l'action — la chaîne complète du dispatcher
+
 ### Échange n° 5
 
 - **Partie / niveau** :  Partie 3, niveau 2
@@ -175,11 +176,13 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
+Index.php est le point d'entrée unique de l'application et cela résout le problème de tout faire exposer dans la navigateur
 
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 Pour éviter que le public arrive à accéder à d'autres dossiers comme la base de donnée. C'est donc une question de sécurité
 
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
+Il contient l'URL demandée telle qu'envoyée par le client : chemin + query string + fragment éventuel, sans le domaine
 
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
 404 sert à dire que la page n'existe pas, mais 405 la page existe mais la méthode HTTP utilisé n'est pas adéquat 
@@ -188,6 +191,8 @@ Pour éviter que le public arrive à accéder à d'autres dossiers comme la base
 `ob_start()` sert à mettre le contenu que l'on veut afficher dans un tampon(en mémoire) au lieu d'afficher dans le navigateur. `ob_get_clean` sert à récupérer le contenu du tampon, arrête la capture et vide la mémoire
 
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
+- Pas d'encapsulation(couche métier, accès au données et controller)
+- Tous la logique métier se fait dans un seul fichier(fourre tout)
 
 ---
 

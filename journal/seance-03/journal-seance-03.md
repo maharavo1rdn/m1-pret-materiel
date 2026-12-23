@@ -34,14 +34,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                 | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
-| 9h    | 1      | Créé `src/config.php` avec les constantes `RACINE`, `DB_FILE`, `NOM_APPLICATION`, déplacé la connexion de `inc/db.php` vers `src/db.php` en implémentant `connecter()` avec `static $pdo` (singleton : une seule connexion par requête), mis à jour les `require` et remplacé `global $pdo` par `connecter()` dans les fonctions. |                       |                  |
-|       | 2      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
-|       | 3      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
-|       | 4      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
-|       | 5      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
-|       | 6      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 9h    | 1      | Créé `src/config.php` avec les constantes `RACINE`, `DB_FILE`, `NOM_APPLICATION`, déplacé la connexion de `inc/db.php` vers `src/db.php` en implémentant `connecter()` avec `static $pdo` (singleton : une seule connexion par requête), mis à jour les `require` et remplacé `global $pdo` par `connecter()` dans les fonctions.                                                                                                                                                                                                                                                                                                                     |                       |                  |
+| 9h30  | 2      | Créé/complété `src/routes.php` avec les motifs regex `(\d+)` pour capturer les IDs (et rejeter `/equipements/abc`), complété `src/router.php` avec `preg_match`, `array_map('intval', …)`, `405` (méthode non autorisée) et `404` (page introuvable), réécrit `public/index.php` en simple point d'entrée (require des fichiers `src/`, chargement de `$routes`, appel à `repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes)`), créé `src/actions.php` avec des actions provisoires affichant leur nom + le paramètre reçu, et testé `/`, `/equipements`, `/equipements/3`, `/equipements/abc`, `/prets/nouveau` et `POST /equipements`. |                       |                  |
+|       | 3      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+|       | 4      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+|       | 5      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+|       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : convertis les éléments du tableau en une liste d'arguments
+> Ils n'ont pas la même signification : 404 signifie page non trouvée tandis que 405 le chemin signifie que le fichier existe mais pas pour la méthode http utilisée
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -65,17 +66,17 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 3\. Tests du routeur (partie 4\)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-| :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| Test                                     | Résultat observé | Conforme à l'attendu ? |
+| :--------------------------------------- | :--------------- | :--------------------- |
+| `GET /`                                  |                  |                        |
+| `GET /equipements/`                      |                  |                        |
+| `GET /equipements/3?q=x`                 |                  |                        |
+| `GET /equipements/999`                   |                  |                        |
+| `GET /equipements/abc`                   |                  |                        |
+| `POST /equipements`                      |                  |                        |
+| `GET /prets/3/retour`                    |                  |                        |
+| `POST /prets/3/retour` (prêt déjà rendu) |                  |                        |
+| `GET /index.php`                         |                  |                        |
 
 ---
 
@@ -112,7 +113,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :  documentation
 - **Apprentissage (une phrase, avec vos mots)** :- `static` dans une fonction = variable qui **survit aux appels** → un `if ($pdo === null)` suffit pour ne créer la connexion qu'une seule fois.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** :  Partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  5 minutes 
+- **Prompt envoyé** :  Comment faire un regex pour valider un int?
+- **Réponse retenue (résumé)** :  Utiliser `\d+` (un ou plusieurs chiffres) entre parenthèses pour le **capturer** : `#^/equipements/(\d+)$#`. Le `^` et le `$` **ancrent** le motif au début et à la fin
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  documentation
+- **Apprentissage (une phrase, avec vos mots)** :`\d+` capture un entier positif, et les ancres `^…$` empêchent les matches partiels
+
+### Échange n° 4
+
+- **Partie / niveau** :  Partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  15 minutes 
+- **Prompt envoyé** :  Comment fonctionnent preg_match, array_shift et array_map dans le dispatcher de routes ?
+- **Réponse retenue (résumé)** : preg_match($motif, $sujet, $trouve) retourne 1 si le motif matche, 0 sinon, et remplit $trouve avec le match complet en $trouve[0] puis les captures dans $trouve[1], $trouve[2]… array_shift($trouve) retire le premier élément (le match complet $trouve[0]) et réindexe le tableau → il ne reste que les captures. array_map('intval', $trouve) applique intval à chaque élément → convertit les captures texte en entiers. Puis $action(...$trouve) décompacte le tableau en arguments → action_detail(3)
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : preg_match remplit $trouve avec [match complet, captures…], array_shift retire le match complet pour ne garder que les captures, array_map('intval') les cast en entiers, et ... les passe en arguments à l'action — la chaîne complète du dispatcher
 
 ---
 
@@ -162,22 +181,22 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-| :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                            | 1   | 2   | 3   | 4   |
+| :---------------------------------------------------- | :-- | :-- | :-- | :-- |
+| Lire une requête HTTP (méthode, chemin)               | ☐   | ☐   | ☐   | x   |
+| Écrire une expression régulière simple                | ☐   | ☐   | x   | ☐   |
+| Organiser du code en plusieurs fichiers               | ☐   | ☐   | ☐   | x   |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐   | ☐   | x   | ☐   |
+| Notions de sécurité d'un serveur web                  | ☐   | ☐   | x   | ☐   |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public  
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-03/` du dépôt public  
 - [ ] Captures dans `journal/seance-03/captures/`  
 - [ ] Sources placées dans `seance-03/`, commits poussés  
 - [ ] Tag `seance-03` créé et poussé

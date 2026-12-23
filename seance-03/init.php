@@ -1,6 +1,6 @@
 <?php
 require_once  __DIR__ . '/src/db.php';
-
+require_once __DIR__ .'/src/config.php';
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);
 }

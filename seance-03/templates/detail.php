@@ -45,13 +45,8 @@
                             (retour effectif : <?= e($pret['date_retour_effective']) ?>)
                         </span>
                     <?php else: ?>
-                        <form method="post"
-                            action="<?= e(url('prets/' . (int) $pret['id'] . '/retour')) ?>"
-                            class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-success">
-                                Retourner l'équipement
-                            </button>
-                        </form>
+                        <a href="<?= e(url('prets/' . (int) $equipement['id'] . '/retour')) ?>"
+                            class="btn btn-sm btn-success">Retourner l'équipement</a>
                     <?php endif; ?>
                 </li>
             <?php endforeach; ?>

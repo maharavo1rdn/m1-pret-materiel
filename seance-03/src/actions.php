@@ -33,18 +33,15 @@ function action_detail(int $id): void
     ], $equipement['reference'] . ' · ' . $equipement['designation']);
 }
 
-// ─── GET /prets/nouveau : afficher le formulaire ────
 function action_formulaire(): void
 {
     $equipements = getAllEquipementsByStatus(['Disponible']);
 
-    // Équipement présélectionné via ?equipement_id=… (lien « Emprunter »)
     $equipement_id = (int) ($_GET['equipement_id'] ?? 0);
 
     vue('formulaire', [
         'equipements'  => $equipements,
         'equipement_id' => $equipement_id,
-        // Valeurs par défaut du formulaire (aucune saisie encore)
         'emprunteur'   => '',
         'email'        => '',
         'equipement'   => 0,
@@ -128,7 +125,61 @@ function action_enregistrer(): void
     ], 'Nouveau prêt');
 }
 
-function action_retour(int $id): void
+function action_retour_formulaire(int $equipement_id): void
 {
-    echo 'action_retour — id = ' . $id;
+    $pret = $equipement_id > 0 ? getPretEnCoursByEquipementId($equipement_id) : null;
+
+    if ($equipement_id <= 0 || $pret === null) {
+        erreur(404, 'Prêt introuvable.');
+        return;
+    }
+
+    vue('retour', [
+        'pret'           => $pret,
+        'equipement_id'  => $equipement_id,
+        'date_effective' => date('Y-m-d'),
+        'errors'         => [],
+        'dejaRendu'      => !empty($pret['date_retour_effective']),
+    ], 'Retour du prêt');
+}
+
+function action_retour(int $equipement_id): void
+{
+    $pret = $equipement_id > 0 ? getPretEnCoursByEquipementId($equipement_id) : null;
+
+    if ($equipement_id <= 0 || $pret === null) {
+        erreur(404, 'Prêt introuvable.');
+        return;
+    }
+
+    $date_effective = $_POST['date_retour_effective'] ?? date('Y-m-d');
+    $errors = [];
+
+    if ($date_effective === '') {
+        $errors[] = "La date de retour est requise.";
+    } else {
+        $d = DateTime::createFromFormat('Y-m-d', $date_effective);
+        if (!$d) {
+            $errors[] = "Le format de la date est invalide.";
+        } elseif ($date_effective < $pret['date_sortie']) {
+            $errors[] = "La date de retour ne peut pas être antérieure à la sortie.";
+        }
+    }
+
+    if (empty($errors)) {
+        $ok = retournerPret($equipement_id, $date_effective);
+        if ($ok) {
+            rediriger('equipements/' . $equipement_id . '?retour=1');
+            return;
+        }
+        $errors[] = "Impossible d'enregistrer le retour. Le prêt est peut-être déjà clôturé.";
+    }
+
+    vue('retour', [
+        'pret'           => $pret,
+        'equipement_id'  => $equipement_id,
+        'date_effective' => $date_effective,
+        'errors'         => $errors,
+        'dejaRendu'      => !empty($pret['date_retour_effective']),
+    ], 'Retour du prêt');
 }

@@ -56,11 +56,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul, index.php.  Chaque ancienne page dupliquait le squelette complet — `require` de `function.php` et connexion PDO, DOCTYPE/`<head>`/CSS, navbar avec lien actif, footer et scripts, bloc 404 inline, gestion `REQUEST_METHOD`, `header('Location')`, `htmlspecialchars`, badges `if/elseif/else` et liens `.php` — désormais centralisés une seule fois dans `public/index.php`, `templates/layout.php`, `templates/erreur.php`, `src/router.php` et `src/helpers.php`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, mots de passe et bases de données ne doivent jamais être placés dans la racine web (`public/`) — ils restent dans `src/`, `inc/` ou `data/`, hors d'atteinte du navigateur, car seule la zone exposée (`public/`) peut être servie par le serveur ; toute fuite par URL (curl, erreur de config, `.sqlite` téléchargeable) exposerait immédiatement les secrets et les données.
 
 ---
 
@@ -219,5 +219,5 @@ Pour éviter que le public arrive à accéder à d'autres dossiers comme la base
 - [x] Numéro ETU renseigné en tête de journal  
 - [x] Journal placé dans `journal/seance-03/` du dépôt public  
 - [ ] Captures dans `journal/seance-03/captures/`  
-- [ ] Sources placées dans `seance-03/`, commits poussés  
+- [x] Sources placées dans `seance-03/`, commits poussés  
 - [ ] Tag `seance-03` créé et poussé

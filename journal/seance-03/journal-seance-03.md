@@ -152,6 +152,17 @@ Enfin `require layout.php` inclut la mise en page, qui **affiche `$contenu`** (e
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  test
 - **Apprentissage (une phrase, avec vos mots)** : `extract` + `ob_start` + `require gabarit` + `ob_get_clean` + `require layout` = **capturer** le HTML d'un gabarit dans une variable `$contenu`, puis l'**insérer** dans la mise en page commune — le couple `ob_start` / `ob_get_clean` est **le cœur** du mécanisme, il transforme le rendu d'un fichier PHP en **chaîne** manipulable.
+
+### Échange n° 6
+
+- **Partie / niveau** :  Partie 6, défi
+- **Essai seul avant le prompt (durée, résultat)** :  10 minutes 
+- **Prompt envoyé** :  Comment remplacer une suite de caractères dans une chaîne, et pourquoi ne pas utiliser str_replace ?
+- **Réponse retenue (résumé)** : Pour transformer /equipements/{id} en #^/equipements/(\d+)$#, on utilise preg_replace avec un motif générique qui capture n'importe quel {nom} : '#\{[a-zA-Z_][a-zA-Z0-9_]*\}#' → remplacé par '(\d+)'. Cela fonctionne pour {id}, {pret_id}, {slug}, etc., sans avoir à connaître les noms à l'avance. preg_replace est préféré à str_replace parce que les noms de paramètres sont variables : avec str_replace('{id}', '(\d+)', $route), on ne remplacerait que {id} — il faudrait un appel par nom possible (ingérable). preg_replace traite tous les placeholders en une seule passe grâce au pattern générique
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : preg_replace traite n'importe quel {nom} en une passe grâce à un motif générique (\{…\}), là où str_replace exige un appel par chaîne littérale — c'est la généricité qui impose la regex, pas la performance.
+
 ---
 
 ## 6\. Erreurs et corrections

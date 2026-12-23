@@ -79,7 +79,13 @@ require __DIR__  . '/inc/header.php';
             <li class="text-body-secondary">Aucun prêt enregistré</li>
         <?php } else { ?>
             <?php foreach ($prets as $pret) { ?>
-                <li class="mb-1">• <?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($pret['date_sortie'], ENT_QUOTES, 'UTF-8') ?> → <?= htmlspecialchars($pret['date_retour_prevue'], ENT_QUOTES, 'UTF-8') ?> <?php if ($pret['date_retour_effective']) { ?> (retour effectif : <?= htmlspecialchars($pret['date_retour_effective'], ENT_QUOTES, 'UTF-8') ?>) <?php } ?></li>
+                <li class="mb-1">• <?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars($pret['date_sortie'], ENT_QUOTES, 'UTF-8') ?> → <?= htmlspecialchars($pret['date_retour_prevue'], ENT_QUOTES, 'UTF-8') ?> <?php if ($pret['date_retour_effective']) { ?> (retour effectif : <?= htmlspecialchars($pret['date_retour_effective'], ENT_QUOTES, 'UTF-8') ?>) <?php } ?>
+                <?php if (empty($pret['date_retour_effective'])): ?>
+                    <a href="retour.php?id=<?= (int) $pret['id'] ?>" class="btn btn-success">
+                        Retourner l'équipement
+                    </a>
+                </li>
+                <?php endif; ?>
             <?php } ?>
         <?php } ?>
     </ul>

@@ -59,7 +59,7 @@ require __DIR__ . '/inc/header.php';
         <div class="card-body">
             <p class="mb-1"><strong>Emprunteur :</strong> <?= htmlspecialchars($pret['emprunteur'], ENT_QUOTES, 'UTF-8') ?></p>
             <p class="mb-1"><strong>Date de sortie :</strong> <?= htmlspecialchars($pret['date_sortie'], ENT_QUOTES, 'UTF-8') ?></p>
-            <p class="mb-0"><strong>Retour prévu :</strong> <?= htmlspecialchars($pret['date_retour'], ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="mb-0"><strong>Retour prévu :</strong> <?= htmlspecialchars($pret['date_retour_prevue'], ENT_QUOTES, 'UTF-8') ?></p>
         </div>
     </div>
 

@@ -225,11 +225,11 @@ include rend un warning quand le fichier n'est pas trouvé tandis si on utilise 
 ## 9\. Bilan
 
 - **Une notion maintenant claire** :  différence entre include et require, requête préparé et htmlspecialchar, pdo
-- **Une notion encore floue** :  
+- **Une notion encore floue** :  aucun
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
 - **Part du travail assistée par l'IA** (estimation en %) :  40% 
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
-- **Question à poser en début de séance 3** :
+- **Question à poser en début de séance 3** : PHP reste-t-il un choix pertinent aujourd'hui compte tenu de ses vulnérabilités historiques ? 
 
 ### Niveau perçu après la séance
 
@@ -248,6 +248,6 @@ include rend un warning quand le fichier n'est pas trouvé tandis si on utilise 
 - [x] `php init.php` recrée la base sans erreur  
 - [x] Numéro ETU renseigné en tête de journal  
 - [x] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
+- [x] Captures dans `journal/seance-02/captures/`  
 - [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [x] Tag `seance-02` créé et poussé

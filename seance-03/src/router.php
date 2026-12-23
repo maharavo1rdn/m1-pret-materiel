@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../src/helpers.php';
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
@@ -19,7 +20,7 @@ function repartir(string $methode, string $chemin, array $routes): void
     }
 
     if ($chemin_connu) {
-        // erreur(405, 'Méthode non autorisée pour cette adresse.');
+        erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
-    // erreur(404, 'Page introuvable.');
+    erreur(404, 'Page introuvable.');
 }

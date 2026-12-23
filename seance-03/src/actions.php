@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../inc/function.php';
 function action_accueil(): void
 {
     echo 'action_accueil';
@@ -6,7 +7,13 @@ function action_accueil(): void
 
 function action_liste(): void
 {
-    echo 'action_liste';
+    $q = trim($_GET['q'] ?? '');
+    $equipements = $q !== '' ? searchEquipements($q) : getAllEquipements();
+
+    vue('liste', [
+        'equipements' => $equipements,
+        'q' => $q,
+    ], 'Équipements');
 }
 
 function action_detail(int $id): void

@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 function chemin_courant(): string
 {
     $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
@@ -25,14 +27,23 @@ function url(string $chemin = ''): string
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
-function vue(string $nom, array $donnees = []): void
+function vue(string $gabarit, array $donnees = [], string $titre = ''): void
 {
-    $fichier = RACINE . '/src/vues/' . $nom . '.php';
+    $fichier = RACINE . '/templates/' . $gabarit . '.php';
+
     if (!is_file($fichier)) {
-        erreur(500, "Vue introuvable : $nom");
+        http_response_code(500);
+        echo "Gabarit introuvable : $gabarit";
+        exit;
     }
+
     extract($donnees, EXTR_SKIP);
+
+    ob_start();
     require $fichier;
+    $contenu = ob_get_clean();
+
+    require RACINE . '/templates/layout.php';
 }
 
 function rediriger(string $chemin): never
@@ -44,23 +55,6 @@ function rediriger(string $chemin): never
 function erreur(int $code, string $message): never
 {
     http_response_code($code);
-
-    $libelle = match ($code) {
-        400 => 'Requête invalide',
-        403 => 'Accès interdit',
-        404 => 'Page introuvable',
-        405 => 'Méthode non autorisée',
-        500 => 'Erreur interne',
-        default => 'Erreur',
-    };
-
-    echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">';
-    echo '<title>' . $code . ' — ' . e($libelle) . '</title>';
-    echo '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">';
-    echo '</head><body><main class="container py-5 text-center">';
-    echo '<h1 class="display-4">' . $code . '</h1>';
-    echo '<p class="lead">' . e($message) . '</p>';
-    echo '<a href="' . e(url('/')) . '" class="btn btn-primary">Retour à l\'accueil</a>';
-    echo '</main></body></html>';
+    vue('erreur', ['code' => $code, 'message' => $message], "$code — Erreur");
     exit;
 }

@@ -8,7 +8,7 @@
 | **Durée réelle**              |                                                  |
 | **Dépôt public**              | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`         |
-| **Dernier commit**            |                                                  |
+| **Dernier commit**            | 1c7f90dd772da3f3126c24b808c34450f1168a57         |
 | **Système et version de PHP** | Ubuntu 24, php 8.3.6                             |
 
 ---

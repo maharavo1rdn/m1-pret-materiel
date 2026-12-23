@@ -29,25 +29,25 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 - Logique dupliquée
 - Mélange contrôleur/vue
 - Les noms des fichiers sont les api du site, si on change le nom ou déplacer un fichier il faudra tout remplacer dans chaque fichier
-
+'URI', 'Chemin' changent en fonction des pages que l'on visite, 'Requête' changent uniquement si l'on met des paramètres GET(q=test) dans l'url et méthode est toujours GET(ne change pas)
 ---
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
-|  | 3 |  |  |  |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                 | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 9h    | 1      | Créé `src/config.php` avec les constantes `RACINE`, `DB_FILE`, `NOM_APPLICATION`, déplacé la connexion de `inc/db.php` vers `src/db.php` en implémentant `connecter()` avec `static $pdo` (singleton : une seule connexion par requête), mis à jour les `require` et remplacé `global $pdo` par `connecter()` dans les fonctions. |                       |                  |
+|       | 2      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
+|       | 3      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
+|       | 4      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
+|       | 5      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
+|       | 6      |                                                                                                                                                                                                                                                                                                                                   |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Sans rtrim, si un url se terminer par /, ce caractère n'est pas enlever tandis que rtrim uniformise la terminaison des url et enlever tous les / à la fin des url. C'est la seul partie exposé au web, alors on ne peut pas accéder aux autres pages depuis le navigateur. C'est pour une question de sécurisation
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -94,23 +94,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
+- **Partie / niveau** :  Partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 5 minutes  
+- **Prompt envoyé** :  Comment fonctionne rtrim et parse_url ?
+- **Réponse retenue (résumé)** :  `parse_url($url, PHP_URL_PATH)` retourne le **chemin** seul (sans query string ni domaine). `rtrim($s, $chars)` supprime à la fin **chaque caractère** de l'ensemble `$chars`, un par un — pas une sous-chaîne
 - **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test  
+- **Apprentissage (une phrase, avec vos mots)** : rtrim retire à la fin tous les caractères du masque
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
+- **Partie / niveau** :  Partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  5 minutes 
+- **Prompt envoyé** :  Comment faire pour que la connexion est seulement ouvert qu'une seule fois
+- **Réponse retenue (résumé)** :  Utiliser `static $pdo = null;` dans `connecter()`. La variable `static` conserve sa valeur entre les appels pendant toute la requête.
 - **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** :  documentation
+- **Apprentissage (une phrase, avec vos mots)** :- `static` dans une fonction = variable qui **survit aux appels** → un `if ($pdo === null)` suffit pour ne créer la connexion qu'une seule fois.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

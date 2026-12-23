@@ -1,15 +1,15 @@
 # Journal de la séance 3 : point d'entrée unique et routage
 
-|  |  |
-| :---- | :---- |
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
-| **Durée réelle** |  |
-| **Dépôt public** |  |
-| **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |  |
-| **Système et version de PHP** |  |
+|                               |                                                  |
+| :---------------------------- | :----------------------------------------------- |
+| **Numéro ETU**                | ETU003193                                        |
+| **Nom et prénom**             | RANDRIANOROSON Mitanasoa Maharavo                |
+| **Date**                      | 23 décembre                                      |
+| **Durée réelle**              |                                                  |
+| **Dépôt public**              | https://github.com/maharavo1rdn/m1-pret-materiel |
+| **Chemin de ce journal**      | `journal/seance-03/journal-seance-03.md`         |
+| **Dernier commit**            |                                                  |
+| **Système et version de PHP** | Ubuntu 24, php 8.3.6                             |
 
 ---
 
@@ -17,15 +17,18 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-| :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                            | 1   | 2   | 3   | 4   |
+| :---------------------------------------------------- | :-- | :-- | :-- | :-- |
+| Lire une requête HTTP (méthode, chemin)               | ☐   | ☐   | ☐   | x   |
+| Écrire une expression régulière simple                | ☐   | ☐   | x   | ☐   |
+| Organiser du code en plusieurs fichiers               | ☐   | ☐   | ☐   | x   |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | x   | ☐   | ☐   | ☐   |
+| Notions de sécurité d'un serveur web                  | x   | ☐   | ☐   | ☐   |
 
-Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
+Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.  
+- Logique dupliquée
+- Mélange contrôleur/vue
+- Les noms des fichiers sont les api du site, si on change le nom ou déplacer un fichier il faudra tout remplacer dans chaque fichier
 
 ---
 

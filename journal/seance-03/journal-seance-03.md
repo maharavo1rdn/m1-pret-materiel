@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9h    | 1      | Créé `src/config.php` avec les constantes `RACINE`, `DB_FILE`, `NOM_APPLICATION`, déplacé la connexion de `inc/db.php` vers `src/db.php` en implémentant `connecter()` avec `static $pdo` (singleton : une seule connexion par requête), mis à jour les `require` et remplacé `global $pdo` par `connecter()` dans les fonctions.                                                                                                                                                                                                                                                                                                                     |                       |                  |
 | 9h30  | 2      | Créé/complété `src/routes.php` avec les motifs regex `(\d+)` pour capturer les IDs (et rejeter `/equipements/abc`), complété `src/router.php` avec `preg_match`, `array_map('intval', …)`, `405` (méthode non autorisée) et `404` (page introuvable), réécrit `public/index.php` en simple point d'entrée (require des fichiers `src/`, chargement de `$routes`, appel à `repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes)`), créé `src/actions.php` avec des actions provisoires affichant leur nom + le paramètre reçu, et testé `/`, `/equipements`, `/equipements/3`, `/equipements/abc`, `/prets/nouveau` et `POST /equipements`. |                       |                  |
 | 10h00 | 3      | Créé `templates/layout.php` (mise en page commune avec `$contenu` et `$titre`), créé `templates/erreur.php` (page d'erreur avec icône Bootstrap et carte centrée), ajouté `vue($gabarit, $donnees, $titre)` dans `src/helpers.php` qui fait `extract($donnees, EXTR_SKIP)` → `ob_start()` → `require gabarit` → `$contenu = ob_get_clean()` → `require layout.php`, migré `liste.php` en `action_liste()` (logique) + `templates/liste.php` (HTML seul, aucun accès base), et remplacé tous les liens `.php` par `url()`.                                                                                                                             |                       |                  |
-|       | 4      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+| 11h30 | 4      | Test des différents scénarios                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                       |                  |
 |       | 5      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
 |       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
 
@@ -66,26 +66,26 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 3\. Tests du routeur (partie 4\)
 
-| Test                                     | Résultat observé | Conforme à l'attendu ? |
-| :--------------------------------------- | :--------------- | :--------------------- |
-| `GET /`                                  |                  |                        |
-| `GET /equipements/`                      |                  |                        |
-| `GET /equipements/3?q=x`                 |                  |                        |
-| `GET /equipements/999`                   |                  |                        |
-| `GET /equipements/abc`                   |                  |                        |
-| `POST /equipements`                      |                  |                        |
-| `GET /prets/3/retour`                    |                  |                        |
-| `POST /prets/3/retour` (prêt déjà rendu) |                  |                        |
-| `GET /index.php`                         |                  |                        |
+| Test                                     | Résultat observé                                                                             | Conforme à l'attendu ? |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------- | :--------------------- |
+| `GET /`                                  | erreur 404 car non défini dans routes                                                        | oui                    |
+| `GET /equipements/`                      | code 200 : Listes des équipements                                                            | oui                    |
+| `GET /equipements/3?q=x`                 | détail de l'équipement avec l'id 3. Le router récupère uniquement l'id 3 et ignore le reste  | oui                    |
+| `GET /equipements/999`                   | erreur 404: équipement introuvable                                                           | oui                    |
+| `GET /equipements/abc`                   | erreur 404: considéré comme une route car abc est une chaine de caractère mais pas un entier | oui                    |
+| `POST /equipements`                      | erreur 405: page trouvé mais mauvaise méthode http utilisée(doit être GET)                   | oui                    |
+| `GET /prets/3/retour`                    | code 200: formulaire du retour de l'équipement                                               | oui                    |
+| `POST /prets/3/retour` (prêt déjà rendu) | erreur affichant prêt déjà rendu                                                             | oui                    |
+| `GET /index.php`                         | erreur 404 car route introuvable                                                             | oui                    |
 
 ---
 
 ## 4\. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  http://localhost:8000/pret.sqlite, code 200 et le fichier pret.sqlite est téléchargé
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  erreur 404 page non trouvé
+- **Explication du risque** :  si le .sqllite est exposé dans public/ alors on peut directement accéder à la base de donnée ce qui compromet la sensibilité des. données
+- **Règle d'architecture retenue** : ne pas mettre les fichiers sensibles dans le dossier public mais toujours dans d'autres dossiers et ne pas versionner la base de donnée. Toujours penser sécurité avant de coder
 
 ---
 

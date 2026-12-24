@@ -1,9 +1,9 @@
 <?php
 return [
-    ['GET',  '#^/equipements$#',            'action_liste'],
-    ['GET',  '#^/equipements/{id}$#',      'action_detail'],
-    ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
-    ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],
-    ['GET',  '#^/prets/{id}/retour$#',     'action_retour_formulaire'],
-    ['POST', '#^/prets/{id}/retour$#',     'action_retour'],
+    ['GET',  '/equipements',          'action_liste'],
+    ['GET',  '/equipements/{id}',     'action_detail'],
+    ['GET',  '/prets/nouveau',        'action_formulaire'],
+    ['POST', '/prets/nouveau',        'action_enregistrer'],
+    ['GET',  '/equipements/{id}/retour', 'action_retour_formulaire'],
+    ['POST', '/equipements/{id}/retour', 'action_retour'],
 ];

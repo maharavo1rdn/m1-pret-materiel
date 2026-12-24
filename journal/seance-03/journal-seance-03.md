@@ -4,7 +4,7 @@
 | :---------------------------- | :----------------------------------------------- |
 | **Numéro ETU**                | ETU003193                                        |
 | **Nom et prénom**             | RANDRIANOROSON Mitanasoa Maharavo                |
-| **Date**                      | 23 décembre                                      |
+| **Date**                      | 23-24 décembre                                   |
 | **Durée réelle**              |                                                  |
 | **Dépôt public**              | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-03/journal-seance-03.md`         |
@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 10h00 | 3      | Créé `templates/layout.php` (mise en page commune avec `$contenu` et `$titre`), créé `templates/erreur.php` (page d'erreur avec icône Bootstrap et carte centrée), ajouté `vue($gabarit, $donnees, $titre)` dans `src/helpers.php` qui fait `extract($donnees, EXTR_SKIP)` → `ob_start()` → `require gabarit` → `$contenu = ob_get_clean()` → `require layout.php`, migré `liste.php` en `action_liste()` (logique) + `templates/liste.php` (HTML seul, aucun accès base), et remplacé tous les liens `.php` par `url()`.                                                                                                                             |                       |                  |
 | 11h30 | 4      | Test des différents scénarios                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                       |                  |
 | 13h   | 5      | Exposition des fichiers sensibles dans le dossiers public                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |                       |                  |
-|       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                       |                  |
+| 08h   | 6      | Complété `src/router.php` avec `construire_motif()` utilisant `preg_replace` (motif générique `\{[a-zA-Z_][a-zA-Z0-9_]*\}` → `(\d+)`) pour transformer `/equipements/{id}` en `#^/equipements/(\d+)$#`, réécrit `src/routes.php` avec des routes lisibles (`/equipements/{id}`, `/prets/{id}/retour`), intégré la construction du motif dans `repartir()` avant chaque `preg_match`, et ajouté l'en-tête `Allow` sur le 405 en collectant les méthodes valides.                                                                                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
 
@@ -177,10 +177,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  Les routes ont été centralisées dans `src/routes.php` sous forme lisible (`/equipements/{id}`), puis `construire_motif()` dans `src/router.php` transforme automatiquement chaque `{nom}` en `(\d+)` via `preg_replace` et ancre le motif (`#^…$#`). `repartir()` dispatche ensuite en parcourant les routes, appliquant `preg_match`, retirant le match complet avec `array_shift`, castant les captures avec `array_map('intval')`, puis invoquant l'action par `$action(...$trouve)`. Les cas d'erreur sont distingués par un booléen `$chemin_connu` et une liste de méthodes permises : 405 (`Allow`) si le chemin existe mais pas la méthode, 404 sinon. Enfin, chaque cas a été testé (`/equipements/3`, `/equipements/abc`, `/prets/5/retour`, `POST /equipements`).
 - **Résultat** (captures dans `journal/seance-03/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Tous les paramètres sont castés en `int`
 
 ---
 
@@ -209,12 +209,15 @@ Il contient l'URL demandée telle qu'envoyée par le client : chemin + query str
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
-- **Question à poser en début de séance 4** :
+- **Une notion maintenant claire** :  Utilisation des fonctions en tant que paramètre d'une fonction et appel d'un fonction à partir de son nom en string
+- **Une notion encore floue** :  fonctionnement des regex
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :   $motif = preg_replace('#\{[a-zA-Z_][a-zA-Z0-9_]*\}#', '(\d+)', $route);
+- **Part du travail assistée par l'IA** (estimation en %) :  70 %
+- **Trois limites de mon code actuel (pour la séance 4\)** : 
+	- 1\.Tous les paramètres sont castés en `int` 
+	- 2\. Pas de validation : equipement/{id donne une erreur 404 alors que l'erreur devrait dire  {} manquant
+	- 3\.  Tout se fait dans une seule fichier, pas de design patter séparée(modèle, vue, contrôleur)
+- **Question à poser en début de séance 4** : 
 
 ### Niveau perçu après la séance
 
@@ -234,6 +237,6 @@ Il contient l'URL demandée telle qu'envoyée par le client : chemin + query str
 - [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
 - [x] Numéro ETU renseigné en tête de journal  
 - [x] Journal placé dans `journal/seance-03/` du dépôt public  
-- [ ] Captures dans `journal/seance-03/captures/`  
+- [x] Captures dans `journal/seance-03/captures/`  
 - [x] Sources placées dans `seance-03/`, commits poussés  
-- [ ] Tag `seance-03` créé et poussé
+- [x] Tag `seance-03` créé et poussé

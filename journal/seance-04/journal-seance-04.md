@@ -49,7 +49,8 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse : 
+> Réponse : PHP appelle la fonction du chargeur quand il rencontre une classe `App\*` qui n'est pas encore définie pendant l'exécution.
+> On a cette erreur `PHP Fatal error:  Uncaught Error: Class "App\Models\Equipement" not found in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php:7 Stack trace:#0 {main}thrown in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php on line 7`. Donc il faut que le nom du fichier soit exactement comme la classe 
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -117,9 +118,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| Message d'erreur exact                                                                                                                                                                                                                                           | Cause trouvée                  | Correction                                     | Comment l'éviter                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | ---------------------------------------- |
+| PHP Fatal error:  Uncaught Error: Class "App\Models\Equipement" not found in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php:7<br>Stack trace:<br>#0 {main}<br>  thrown in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php on line 7 | nom de fichier != de la classe | renommer le fichier exactement comme la classe | cohérence des fichiers avec les classes  |
 
 ---
 

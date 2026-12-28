@@ -8,7 +8,7 @@
 | **Durée réelle**         | 4h                                               |
 | **Dépôt public**         | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md`         |
-| **Dernier commit**       |                                                  |
+| **Dernier commit**       | 7c60cbac745a43d5a973ffb9f30f81c21e600b88         |
 |                          |                                                  |
 
 ---
@@ -204,4 +204,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [x] Captures dans `journal/seance-04/captures/`
 - [x] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé

@@ -69,21 +69,21 @@ Par rapport au séance 2 qui mettait directement la logique dans la vue .php, ic
 
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
-| Test                                                        | Résultat observé               | Conforme à l'attendu ? |     |     |
-| ----------------------------------------------------------- | ------------------------------ | ---------------------- | --- | --- |
-| Nombre de vérifications écrites et nombre réussies          |                                |                        |     |     |
-| `grep -rn "Database" app/Controllers app/Views`             |                                |                        |     |     |
-| `grep -rnE "echo                                            | <html                          | <div" app/Models`      |     |     |
-| `grep -rnE "\$_GET                                          | \$_POST" app/Models app/Views` |                        |     |     |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) |                                |                        |     |     |
+| Test                                                        | Résultat observé                                                                                                      | Conforme à l'attendu ? |     |     |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------- | --- | --- |
+| Nombre de vérifications écrites et nombre réussies          | une vérification faite `$errors = Pret::validerRetour('2027-01-15', ['date_sortie' => '2026-12-01']);` et teste passe | Oui                    |     |     |
+| `grep -rn "Database" app/Controllers app/Views`             | pas des résultats                                                                                                     | oui                    |     |     |
+| `grep -rnE "echo                                            | pas de résultats                                                                                                      | oui                    |     |     |
+| `grep -rnE "\$_GET                                          | pas de résultats                                                                                                      | oui                    |     |     |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | affichage d'erreur si la route n'existe pas                                                                           | oui                    |     |     |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : facile à modifier car on sait que l'on va toucher au fichier Pret.php
+- **Même modification dans la séance 2 : fichiers concernés** : retour.php (la vue) où l'on écrit la validation dans le même fichier
+- **Conclusion sur la séparation des responsabilités** : les règles métier comme la durée maximale de 14 jours doivent être placées dans la couche métier
 
 ---
 
@@ -127,9 +127,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact                                                                                                                                                                                                                                           | Cause trouvée                  | Correction                                     | Comment l'éviter                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | ---------------------------------------- |
-| PHP Fatal error:  Uncaught Error: Class "App\Models\Equipement" not found in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php:7<br>Stack trace:<br>#0 {main}<br>  thrown in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php on line 7 | nom de fichier != de la classe | renommer le fichier exactement comme la classe | cohérence des fichiers avec les classes  |
+| Message d'erreur exact                                                                                                                                                                                                                                           | Cause trouvée                  | Correction                                     | Comment l'éviter                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | --------------------------------------- |
+| PHP Fatal error:  Uncaught Error: Class "App\Models\Equipement" not found in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php:7<br>Stack trace:<br>#0 {main}<br>  thrown in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php on line 7 | nom de fichier != de la classe | renommer le fichier exactement comme la classe | cohérence des fichiers avec les classes |
 
 ---
 
@@ -146,51 +146,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Modèle sert à récupérer les données dans la base de données et valider les valeurs à insérer, la vue est l'interface qui affiche les données et le contrôleur c'est le point de liaison entre modèle et vue c'est à dire utilise les méthodes du modèle, traite les requêtes http et les redirige vers les vues
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> La vue dépend des variables reçues du contrôleur. Le contrôleur dépend des méthodes du modèles et aussi à besoin des vues pour envoyer ces données
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique (`spl_autoload_register`) évite d'écrire un `require` par classe
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Tester un modèle sans navigateur isole la logique métier (SQL, validation, transactions) de l'environnement web
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode statique est une méthode qui appartient à une classe(utilisée pour les méthodes utilitaires) tandis que une méthode d'instance s’exécute selon les attributs qui l'appelle(utilisée quand le comportement dépend de l'état de l'objet)
+> Ex: Méthode **statique** — `Pret::valider()`, Méthode d'**instance** — `$this->vue()` sur le Controller
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Pas de ORM(à chaque classe est mappée une table) et tous les routes sont définis dans un seul fichiers
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Fonctionnement en arrière du design pattern MVC
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 35 %
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Les requêtes CRUD
+  2. autoload.php, chargement automatique des classes
+  3. Routage par un outil au lieu d'utiliser la fonction répartir 
+- **Question à poser en début de séance 5** : comment fonctionne les ORM ?
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                | 1   | 2   | 3   | 4   |
+| --------------------------------------------------------- | --- | --- | --- | --- |
+| Écrire une classe PHP (méthodes, propriétés, `static`)    | ☐   | ☐   | ☐   | x   |
+| Utiliser les espaces de noms et le chargement automatique | ☐   | ☐   | ☐   | x   |
+| Séparer modèle, vue et contrôleur                         | ☐   | ☐   | ☐   | x   |
+| Écrire un test automatisé simple                          | ☐   | ☐   | x   | ☐   |
+| Expliquer une règle de dépendance entre couches           | ☐   | ☐   | x   | ☐   |
 
 ---
 

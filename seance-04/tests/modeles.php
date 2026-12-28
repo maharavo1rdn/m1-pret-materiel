@@ -95,6 +95,12 @@ verifier(
     "valider() rejette un équipement déjà prêté (PC-014)"
 );
 
+$errors = Pret::validerRetour('2027-01-15', ['date_sortie' => '2026-12-01']);
+verifier(
+    count($errors) === 1,
+    "validerRetour() échec date retour > 14 jours"
+);
+
 $ok = Pret::enregistrer([
     'emprunteur'  => 'Jean Dupont',
     'email'       => 'jean@example.com',

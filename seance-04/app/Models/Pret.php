@@ -12,7 +12,7 @@ class Pret
         $stmt = Database::connect()->query('SELECT * FROM prets ORDER BY date_sortie DESC');
         return $stmt->fetchAll();
     }
-    public static function enCoursParEquipement(int $equipement_id): ?array
+    public static function deEquipement(int $equipement_id): ?array
     {
         $stmt = Database::connect()->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id AND date_retour_effective IS NULL ORDER BY date_sortie DESC LIMIT 1');
         $stmt->execute(['equipement_id' => $equipement_id]);
@@ -53,9 +53,9 @@ class Pret
             throw new Exception("Erreur lors de l'ajout du prêt : " . $th->getMessage(), 0, $th);
         }
     }
-    public static function retourner(int $equipement_id, string $date_retour_effective): bool
+    public static function rendre(int $equipement_id, string $date_retour_effective): bool
     {
-        $pret = self::enCoursParEquipement($equipement_id);
+        $pret = self::deEquipement($equipement_id);
         $pret_id = $pret['id'] ?? null;
         if ($pret_id == null)
             throw new Exception("Erreur lors du retour du prêt");

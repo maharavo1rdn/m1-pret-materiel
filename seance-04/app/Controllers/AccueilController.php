@@ -9,7 +9,7 @@ use App\Models\Equipement;
 
 class AccueilController extends Controller
 {
-    public function accueil(): void
+    public function index(): void
     {
         $q = $this->request->get('q');
 

@@ -105,7 +105,7 @@ class PretController extends Controller
 
     public function formulaire_retour(int $id): void
     {
-        $pret = $id > 0 ? Pret::enCoursParEquipement($id) : null;
+        $pret = $id > 0 ? Pret::deEquipement($id) : null;
 
         if ($id <= 0 || $pret === null) {
             $this->erreur(404, 'Prêt introuvable.');
@@ -121,9 +121,9 @@ class PretController extends Controller
         ], 'Retour du prêt');
     }
 
-    public function retour(int $id): void
+    public function rendre(int $id): void
     {
-        $pret = $id > 0 ? Pret::enCoursParEquipement($id) : null;
+        $pret = $id > 0 ? Pret::deEquipement($id) : null;
 
         if ($id <= 0 || $pret === null) {
             $this->erreur(404, 'Prêt introuvable.');
@@ -145,7 +145,7 @@ class PretController extends Controller
         }
 
         if (empty($errors)) {
-            $ok = Pret::retourner($id, $date_effective);
+            $ok = Pret::rendre($id, $date_effective);
             if ($ok) {
                 $this->rediriger('equipements/' . $id . '?retour=1');
                 return;

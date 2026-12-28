@@ -6,11 +6,11 @@ use App\Controllers\EquipementController;
 use App\Controllers\PretController;
 
 return [
-    ['GET',  '/',                          AccueilController::class,    'accueil'],
+    ['GET',  '/',                          AccueilController::class,    'index'],
     ['GET',  '/equipements',               EquipementController::class, 'liste'],
     ['GET',  '/equipements/{id}',          EquipementController::class, 'detail'],
     ['GET',  '/prets/nouveau',             PretController::class,       'formulaire'],
     ['POST', '/prets/nouveau',             PretController::class,       'enregistrer'],
     ['GET',  '/equipements/{id}/retour',   PretController::class,       'formulaire_retour'],
-    ['POST', '/equipements/{id}/retour',   PretController::class,       'retour'],
+    ['POST', '/equipements/{id}/retour',   PretController::class,       'rendre'],
 ];

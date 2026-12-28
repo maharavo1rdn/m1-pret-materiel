@@ -52,7 +52,7 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 > Réponse : PHP appelle la fonction du chargeur quand il rencontre une classe `App\*` qui n'est pas encore définie pendant l'exécution.
 > On a cette erreur `PHP Fatal error:  Uncaught Error: Class "App\Models\Equipement" not found in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php:7 Stack trace:#0 {main}thrown in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-04/essai.php on line 7`. Donc il faut que le nom du fichier soit exactement comme la classe 
 
-**Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
+**Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?** 
 
 > Réponse :
 
@@ -93,7 +93,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie / niveau** : Partie 2 niveau 1
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
 - **Prompt envoyé** : À quoi sert l'autoload.php et la fonction spl_autoload_register ?
 - **Réponse retenue (résumé)** : **`spl_autoload_register($callback)`** enregistre une fonction que PHP appelle **automatiquement** chaque fois qu'il rencontre une classe non chargée — évitant d'écrire un `require` par classe.
 - **Réponse rejetée ou modifiée, avec la raison** :
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 3 niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
+- **Prompt envoyé** : Comment mettre une classe comme argument et l'instancier? Comment avoir l'attribut d'une classe mère ?
+- **Réponse retenue (résumé)** : `ClassName::class` renvoie le **FQCN sous forme de string** (résolu à la compilation, refactoring IDE safe, pas d'échappement des `\`) → utilisé dans `routes.php` (`EquipementController::class`) puis `new $classe($request)` + `$controller->$methode(...$args)`. Pour un **attribut d'instance hérité** (`protected Request $request`), c'est `$this->request` — `parent::` ne sert qu'aux **membres statiques** ou au **constructeur** (`parent::__construct()`).
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du code et test dans la navigateur
+- **Apprentissage (une phrase, avec vos mots)** : `ClassName::class` = nom de classe en string sans risque ; `parent::` = statiques/constructeur seulement, `$this->` = membres d'instance hérités
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

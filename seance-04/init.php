@@ -1,11 +1,14 @@
 <?php
-require_once  __DIR__ . '/src/db.php';
-require_once __DIR__ .'/src/config.php';
+require_once './config/config.php';
+require_once __DIR__ . '/app/autoload.php';
+
+use App\Core\Database;
+
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);
 }
 
-$pdo = connecter();
+$pdo = Database::connect();
 $pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
 
 $nb = $pdo->query('SELECT COUNT(*) FROM equipements')->fetchColumn();

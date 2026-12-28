@@ -49,7 +49,7 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : 
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -91,13 +91,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 2 niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : À quoi sert l'autoload.php et la fonction spl_autoload_register ?
+- **Réponse retenue (résumé)** : **`spl_autoload_register($callback)`** enregistre une fonction que PHP appelle **automatiquement** chaque fois qu'il rencontre une classe non chargée — évitant d'écrire un `require` par classe.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test avec essai.php
+- **Apprentissage (une phrase, avec vos mots)** : au lieu de charger manuellement par des require ou include en utilise `spl_autoload_register`
 
 ### Échange n° 2
 

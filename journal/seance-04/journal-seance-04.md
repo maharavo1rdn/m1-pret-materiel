@@ -1,15 +1,15 @@
 # Journal de la séance 4 : MVC fait maison
 
-| | |
-|---|---|
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
-| **Durée réelle** | |
-| **Dépôt public** |  |
-| **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** |  |
+|                          |                                                  |
+| :----------------------- | :----------------------------------------------- |
+| **Numéro ETU**           | ETU003193                                        |
+| **Nom et prénom**        | RANDRIANOROSON Mitanasoa Maharavo                |
+| **Date**                 | 28 décembre                                      |
+| **Durée réelle**         |                                                  |
+| **Dépôt public**         | https://github.com/maharavo1rdn/m1-pret-materiel |
+| **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md`         |
+| **Dernier commit**       |                                                  |
+|                          |                                                  |
 
 ---
 
@@ -17,34 +17,35 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                | 1   | 2   | 3   | 4   |
+| --------------------------------------------------------- | --- | --- | --- | --- |
+| Écrire une classe PHP (méthodes, propriétés, `static`)    | ☐   | ☐   | x   | ☐   |
+| Utiliser les espaces de noms et le chargement automatique | ☐   | x   | ☐   | ☐   |
+| Séparer modèle, vue et contrôleur                         | ☐   | ☐   | ☐   | x   |
+| Écrire un test automatisé simple                          | x   | ☐   | ☐   | ☐   |
+| Expliquer une règle de dépendance entre couches           | ☐   | x   | ☐   | ☐   |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
+La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fichiers dans une seul dossier mais on n'a pas une architecture séparée selon la logiq
 
 ---
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                           | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 9h    | 1      | Initialisation du dossier séance 4 et écriture des fonctions tous, trouver, disponible, ... |                       |                  |
+|       | 2      |                                                                                             |                       |                  |
+|       | 3      |                                                                                             |                       |                  |
+|       | 4      |                                                                                             |                       |                  |
+|       | 5      |                                                                                             |                       |                  |
+|       | 6      |                                                                                             |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : Static devant une méthode veut dire que la méthode appartient à la classe mais pas à un objet lorsqu'on appelle cette méthode. La connexion est conservée dans dans une propriété statique pour éviter d'ouvrir une connexion à chaque appel.  self:: est utiliser pour invoquer des attributs ou méthodes statiques à la classe tandis que $this-> des attributs propres à une instance 
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
@@ -66,13 +67,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Test                                                        | Résultat observé               | Conforme à l'attendu ? |     |     |
+| ----------------------------------------------------------- | ------------------------------ | ---------------------- | --- | --- |
+| Nombre de vérifications écrites et nombre réussies          |                                |                        |     |     |
+| `grep -rn "Database" app/Controllers app/Views`             |                                |                        |     |     |
+| `grep -rnE "echo                                            | <html                          | <div" app/Models`      |     |     |
+| `grep -rnE "\$_GET                                          | \$_POST" app/Models app/Views` |                        |     |     |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) |                                |                        |     |     |
 
 ---
 

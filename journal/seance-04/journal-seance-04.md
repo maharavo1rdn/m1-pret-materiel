@@ -32,14 +32,14 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                           | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 9h    | 1      | Initialisation du dossier séance 4 et écriture des fonctions tous, trouver, disponible, ... |                       |                  |
-| 11h   | 2      | Chargement au tout début des classes avec autoload, test avec essai                         |                       |                  |
-| 14 h  | 3      |                                                                                             |                       |                  |
-|       | 4      |                                                                                             |                       |                  |
-|       | 5      |                                                                                             |                       |                  |
-|       | 6      |                                                                                             |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 9h    | 1      | Initialisation du dossier séance 4 et écriture des fonctions tous, trouver, disponible, ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                       |                  |
+| 11h   | 2      | Chargement au tout début des classes avec autoload, test avec essai                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                       |                  |
+| 14 h  | 3      | Création `Request` (méthode, chemin, `get()`, `post()`), `Controller` abstrait (`$request` protégé, `vue()`, `rediriger()`, `erreur()` statique), `Router` (motif regex auto, dispatch vers `new $classe($request)` + `$controller->$methode(...$args)`, 404/405). Écriture les contrôleurs `AccueilController`, `EquipementController`, `PretController`, refactorisé `Pret` avec `valider()`, `validerRetour()`, `enregistrer()`, `rendre()`, `deEquipement()`, mis à jour `routes.php`, déplacé les vues dans `app/Views/` et supprimé `src/` + `templates/`. |                       |                  |
+| 16h   | 4      | Écriture `tests/modeles.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                       |                  |
+|       | 5      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                       |                  |
+|       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                       |                  |
 
 ### Questions posées par le TP
 
@@ -58,7 +58,8 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les contrôleurs: il faut une requête HTTP réelle pour tester les variables (GET et POST ), cela (possible si curl mais dans le test actuel non), 
+>Les vues: on utilise des pages .php qui sont rediriger par le router donc pas visible dans les test.    
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -109,8 +110,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : relecture du code et test dans la navigateur
 - **Apprentissage (une phrase, avec vos mots)** : `ClassName::class` = nom de classe en string sans risque ; `parent::` = statiques/constructeur seulement, `$this->` = membres d'instance hérités
+### Échange n° 3
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** : Partie 4 niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
+- **Prompt envoyé** : Comment créer un fichier temporaire de façon fiable, et à quoi sert `register_shutdown_function` ?
+- **Réponse retenue (résumé)** : **`sys_get_temp_dir()`** retourne le dossier temporaire du système (`/tmp` sur Linux, `C:\Users\…\AppData\Local\Temp` sur Windows) → **hors du projet**, aucune pollution des dossiers versionnés, et **jamais accessible par le serveur web** (puisque hors `public/`). **`register_shutdown_function($callback)`** enregistre une fonction exécutée **automatiquement à la fin du script** — que ce soit par `exit`, par une **exception non attrapée**, par un **fatal error**, ou par la **fin normale**. C'est **la garantie** que le fichier temporaire sera supprimé **quoi qu'il arrive** — contrairement à un `unlink()` en fin de script qui ne s'exécuterait **pas** si une exception est levée avant.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du code et test dans `modeles.php`
+- **Apprentissage (une phrase, avec vos mots)** : `sys_get_temp_dir() + uniqid()` = fichier temporaire **unique et hors projet**, et **`register_shutdown_function`** garantit le `unlink` **quoi qu'il arrive** (fin normale, exception, fatal) — c'est la seule façon fiable de ne pas laisser de fichiers orphelins en cas de plantage.
+
 
 ---
 
@@ -187,10 +196,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [ ] Captures dans `journal/seance-04/captures/`
 - [ ] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

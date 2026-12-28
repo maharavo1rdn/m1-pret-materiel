@@ -38,7 +38,7 @@ abstract class Controller
         exit;
     }
 
-    protected function erreur(int $code, string $message): never
+    public function erreur(int $code, string $message): never
     {
         http_response_code($code);
         $this->vue('erreur', ['code' => $code, 'message' => $message], "$code — Erreur");

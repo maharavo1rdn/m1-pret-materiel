@@ -11,6 +11,6 @@ return [
     ['GET',  '/equipements/{id}',          EquipementController::class, 'detail'],
     ['GET',  '/prets/nouveau',             PretController::class,       'formulaire'],
     ['POST', '/prets/nouveau',             PretController::class,       'enregistrer'],
-    ['GET',  '/equipements/{id}/retour',   PretController::class,       'formulaire_retour'],
-    ['POST', '/equipements/{id}/retour',   PretController::class,       'rendre'],
+    ['GET',  '/prets/{id}/retour',   PretController::class,       'formulaire_retour'],
+    ['POST', '/prets/{id}/retour',   PretController::class,       'rendre'],
 ];

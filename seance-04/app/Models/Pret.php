@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use DateTime;
 use Exception;
 
 class Pret
@@ -19,8 +20,82 @@ class Pret
         $pret = $stmt->fetch();
         return $pret ?: null;
     }
-    public static function ajouter(string $emprunteur, string $email, int $equipement_id, string $date_sortie, string $date_retour, ?string $remarques): bool
+    public static function valider(array $valeurs): array
     {
+        $errors = [];
+
+        $emprunteur  = trim((string) ($valeurs['emprunteur']  ?? ''));
+        $email       = trim((string) ($valeurs['email']       ?? ''));
+        $equipement  = (int)         ($valeurs['equipement']  ?? 0);
+        $date_sortie = (string)      ($valeurs['date_sortie'] ?? '');
+        $date_retour = (string)      ($valeurs['date_retour'] ?? '');
+
+        if ($emprunteur === '') {
+            $errors[] = "Le nom de l'emprunteur est requis.";
+        }
+
+        if ($email === '') {
+            $errors[] = "L'email de l'emprunteur est requis.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "L'email n'est pas valide.";
+        }
+
+        if ($date_sortie === '') {
+            $errors[] = "La date de sortie est requise.";
+        }
+        if ($date_retour === '') {
+            $errors[] = "La date de retour est requise.";
+        }
+
+        if ($date_sortie !== '' && $date_retour !== '') {
+            $dSortie = DateTime::createFromFormat('Y-m-d', $date_sortie);
+            $dRetour = DateTime::createFromFormat('Y-m-d', $date_retour);
+            if (!$dSortie || !$dRetour) {
+                $errors[] = "Le format des dates est invalide.";
+            } elseif ($dRetour < $dSortie) {
+                $errors[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+            }
+        }
+
+        if ($equipement <= 0) {
+            $errors[] = "L'équipement est invalide.";
+        } else {
+            $e = Equipement::trouver($equipement);
+            if ($e === null) {
+                $errors[] = "L'équipement n'existe pas.";
+            } elseif (($e['etat'] ?? '') !== 'Disponible') {
+                $errors[] = "L'équipement n'est pas disponible.";
+            }
+        }
+
+        return $errors;
+    }
+    public static function validerRetour(string $date_effective, array $pret): array
+    {
+        $errors = [];
+
+        if ($date_effective === '') {
+            $errors[] = "La date de retour est requise.";
+            return $errors;
+        }
+
+        $d = DateTime::createFromFormat('Y-m-d', $date_effective);
+        if (!$d) {
+            $errors[] = "Le format de la date est invalide.";
+        } elseif ($date_effective < $pret['date_sortie']) {
+            $errors[] = "La date de retour ne peut pas être antérieure à la sortie.";
+        }
+
+        return $errors;
+    }
+    public static function enregistrer(array $valeurs): bool
+    {
+        $emprunteur  = (string) $valeurs['emprunteur'];
+        $email       = (string) $valeurs['email'];
+        $equipement  = (int)    $valeurs['equipement'];
+        $date_sortie = (string) $valeurs['date_sortie'];
+        $date_retour = (string) $valeurs['date_retour'];
+        $remarques   = $valeurs['remarques'] ?? null;
         try {
             Database::connect()->beginTransaction();
             $stmtUpdate = Database::connect()->prepare(
@@ -28,7 +103,7 @@ class Pret
             );
             $stmtUpdate->execute([
                 ':etat'  => 'Prêté',
-                ':id'    => $equipement_id,
+                ':id'    => $equipement,
                 ':dispo' => 'Disponible',
             ]);
             if ($stmtUpdate->rowCount() === 0) {
@@ -39,7 +114,7 @@ class Pret
             $stmtInsert->execute([
                 'emprunteur' => $emprunteur,
                 'email' => $email,
-                'equipement_id' => $equipement_id,
+                'equipement_id' => $equipement,
                 'date_sortie' => $date_sortie,
                 'date_retour' => $date_retour,
                 'remarques' => $remarques ?? null,

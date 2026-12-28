@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Equipement;
+use App\Models\Pret;
 
 class EquipementController extends Controller
 {
@@ -13,9 +14,7 @@ class EquipementController extends Controller
     {
         $q = $this->request->get('q');
 
-        $equipements = $q !== ''
-            ? Equipement::rechercher($q)
-            : Equipement::tous();
+        $equipements = Equipement::tous($q);
 
         $this->vue('liste', [
             'equipements' => $equipements,
@@ -31,7 +30,7 @@ class EquipementController extends Controller
             return;
         }
 
-        $prets = Equipement::prets($id);
+        $prets = Pret::prets($id);
 
         $this->vue('detail', [
             'equipement' => $equipement,

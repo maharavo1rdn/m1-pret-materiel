@@ -93,4 +93,10 @@ class Pret
             throw new Exception("Erreur lors du retour du prêt : " . $th->getMessage(), 0, $th);
         }
     }
+    public static function prets(int $equipement_id): array
+    {
+        $stmt = Database::connect()->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id ORDER BY date_sortie DESC');
+        $stmt->execute(['equipement_id' => $equipement_id]);
+        return $stmt->fetchAll();
+    }
 }

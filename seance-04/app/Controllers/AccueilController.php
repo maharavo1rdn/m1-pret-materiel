@@ -13,9 +13,7 @@ class AccueilController extends Controller
     {
         $q = $this->request->get('q');
 
-        $equipements = $q !== ''
-            ? Equipement::rechercher($q)
-            : Equipement::tous();
+        $equipements = Equipement::tous($q);
 
         $this->vue('liste', [
             'equipements' => $equipements,

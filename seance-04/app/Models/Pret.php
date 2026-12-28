@@ -80,10 +80,13 @@ class Pret
         }
 
         $d = DateTime::createFromFormat('Y-m-d', $date_effective);
+        $ds = DateTime::createFromFormat('Y-m-d', $pret['date_sortie']);
         if (!$d) {
             $errors[] = "Le format de la date est invalide.";
         } elseif ($date_effective < $pret['date_sortie']) {
             $errors[] = "La date de retour ne peut pas être antérieure à la sortie.";
+        } elseif ($d->diff($ds)->days > 14) {
+            $errors[] = "Un prêt ne peut pas dépasser 14 jours.";
         }
 
         return $errors;

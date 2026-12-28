@@ -5,7 +5,7 @@
 | **Numéro ETU**           | ETU003193                                        |
 | **Nom et prénom**        | RANDRIANOROSON Mitanasoa Maharavo                |
 | **Date**                 | 28 décembre                                      |
-| **Durée réelle**         |                                                  |
+| **Durée réelle**         | 4h                                               |
 | **Dépôt public**         | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md`         |
 | **Dernier commit**       |                                                  |
@@ -39,7 +39,8 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 | 14 h  | 3      | Création `Request` (méthode, chemin, `get()`, `post()`), `Controller` abstrait (`$request` protégé, `vue()`, `rediriger()`, `erreur()` statique), `Router` (motif regex auto, dispatch vers `new $classe($request)` + `$controller->$methode(...$args)`, 404/405). Écriture les contrôleurs `AccueilController`, `EquipementController`, `PretController`, refactorisé `Pret` avec `valider()`, `validerRetour()`, `enregistrer()`, `rendre()`, `deEquipement()`, mis à jour `routes.php`, déplacé les vues dans `app/Views/` et supprimé `src/` + `templates/`. |                       |                  |
 | 16h   | 4      | Écriture `tests/modeles.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                       |                  |
 | 16h30 | 5      | Ajout de la règle des prêts qui ne peut pas dépasser les 14 jours                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |                       |                  |
-|       | 6      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                       |                  |
+| 21h   | 6      | Écriture de la fonction Pret::enRetard, ajout de la vue et du contrôleur associée à la route                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                       |                  |
+|       |        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                       |                  |
 
 ### Questions posées par le TP
 
@@ -135,10 +136,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Ajouté la méthode statique `Pret::enRetard()`, appel de cette fonction dans le `PretController`, création de la route associé et affichage de la liste des prets qui sont en retard dans la vue `retard.php`
+- **Résultat** (captures dans `journal/seance-04/captures/`) : retard.png
+- **Limites constatées** : pas de filtres, et `:now`varie selon le fuseau horaire
 
 ---
 
@@ -201,6 +202,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

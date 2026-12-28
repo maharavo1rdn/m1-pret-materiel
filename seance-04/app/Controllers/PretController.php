@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controllers;
@@ -103,5 +104,14 @@ class PretController extends Controller
             'errors'         => $errors,
             'dejaRendu'      => !empty($pret['date_retour_effective']),
         ], 'Retour du prêt');
+    }
+    public function retard(): void
+    {
+        $retards = Pret::enRetard();
+        $this->vue(
+            'retard',
+            ['retards' => $retards],
+            'Prêts en retard'
+        );
     }
 }

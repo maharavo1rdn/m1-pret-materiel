@@ -13,4 +13,5 @@ return [
     ['POST', '/prets/nouveau',             PretController::class,       'enregistrer'],
     ['GET',  '/prets/{id}/retour',   PretController::class,       'formulaire_retour'],
     ['POST', '/prets/{id}/retour',   PretController::class,       'rendre'],
+    ['GET',  '/prets/retard',              PretController::class,       'retard'],
 ];

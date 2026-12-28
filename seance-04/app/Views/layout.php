@@ -56,6 +56,12 @@ str_starts_with($chemin, $prefixe) ? ' aria-current="page"' : '';
                                 <i class="bi bi-plus-circle me-1"></i> Nouveau prêt
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="<?= $navActif('/prets/retard') ?>" href="<?= e(url('prets/retard')) ?>" <?= $navAria('/prets/retard') ?>>
+                                <i class="bi bi-exclamation-triangle me-1"></i> Retards
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>

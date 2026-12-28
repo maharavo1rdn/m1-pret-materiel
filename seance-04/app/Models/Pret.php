@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Core\Database;
 use DateTime;
 use Exception;
+use DateTimeImmutable;
 
 class Pret
 {
@@ -63,7 +64,7 @@ class Pret
             $e = Equipement::trouver($equipement);
             if ($e === null) {
                 $errors[] = "L'équipement n'existe pas.";
-            } elseif (($e['etat'] ?? '') !== 'Disponible') {
+            } elseif (!Equipement::estDisponible($e['id'])) {
                 $errors[] = "L'équipement n'est pas disponible.";
             }
         }
@@ -175,6 +176,20 @@ class Pret
     {
         $stmt = Database::connect()->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id ORDER BY date_sortie DESC');
         $stmt->execute(['equipement_id' => $equipement_id]);
+        return $stmt->fetchAll();
+    }
+
+    public static function enRetard(): array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT p.*, e.reference, e.designation
+         FROM prets p
+         INNER JOIN equipements e ON e.id = p.equipement_id
+         WHERE DATE(p.date_retour_prevue) < :now
+           AND p.date_retour_effective IS NULL
+         ORDER BY p.date_retour_prevue ASC'
+        );
+        $stmt->execute([':now' => (new DateTimeImmutable())->format('Y-m-d')]);
         return $stmt->fetchAll();
     }
 }

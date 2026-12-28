@@ -1,13 +1,16 @@
 <?php
+declare(strict_types=1);
 
 use App\Controllers\AccueilController;
+use App\Controllers\EquipementController;
+use App\Controllers\PretController;
 
 return [
-    ['GET',  '/', AccueilController::class, ''],
-    ['GET',  '/equipements',          'action_liste'],
-    ['GET',  '/equipements/{id}',     'action_detail'],
-    ['GET',  '/prets/nouveau',        'action_formulaire'],
-    ['POST', '/prets/nouveau',        'action_enregistrer'],
-    ['GET',  '/equipements/{id}/retour', 'action_retour_formulaire'],
-    ['POST', '/equipements/{id}/retour', 'action_retour'],
+    ['GET',  '/',                          AccueilController::class,    'accueil'],
+    ['GET',  '/equipements',               EquipementController::class, 'liste'],
+    ['GET',  '/equipements/{id}',          EquipementController::class, 'detail'],
+    ['GET',  '/prets/nouveau',             PretController::class,       'formulaire'],
+    ['POST', '/prets/nouveau',             PretController::class,       'enregistrer'],
+    ['GET',  '/equipements/{id}/retour',   PretController::class,       'formulaire_retour'],
+    ['POST', '/equipements/{id}/retour',   PretController::class,       'retour'],
 ];

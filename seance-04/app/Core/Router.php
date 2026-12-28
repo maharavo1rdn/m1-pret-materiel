@@ -22,7 +22,7 @@ class Router
     {
         $path_connu = false;
 
-        foreach ($this->routes() as [$method_route, $route, $action]) {
+        foreach ($this->routes() as [$method_route, $route, $classe, $methode]) {
             $motif = $this->construire_motif($route);
             if (preg_match($motif, $request->chemin(), $trouve) !== 1) {
                 continue;
@@ -34,7 +34,11 @@ class Router
             }
 
             array_shift($trouve);
-            $action(...array_map('intval', $trouve));
+            $args = array_map('intval', $trouve);
+
+            $controller = new $classe($request);
+
+            $controller->$methode(...$args);
             return;
         }
 

@@ -54,4 +54,11 @@ class Equipement
         $rows = Database::connect()->query('SELECT etat, COUNT(reference) AS nombre FROM equipements GROUP BY etat')->fetchAll();
         return array_column($rows, 'nombre', 'etat');
     }
+    
+    public static function prets(int $equipement_id): array
+    {
+        $stmt = Database::connect()->prepare('SELECT * FROM prets WHERE equipement_id = :equipement_id ORDER BY date_sortie DESC');
+        $stmt->execute(['equipement_id' => $equipement_id]);
+        return $stmt->fetchAll();
+    }
 }

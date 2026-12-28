@@ -26,3 +26,18 @@ function url(string $chemin = ''): string
     $chemin = '/' . ltrim($chemin, '/');
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
+
+function rendre_vue(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    $fichier = RACINE . '/app/Views/' . $gabarit . '.php';
+    if (!is_file($fichier)) {
+        http_response_code(500);
+        echo 'Gabarit introuvable : ' . e($gabarit);
+        exit;
+    }
+    extract($donnees, EXTR_SKIP);
+    ob_start();
+    require $fichier;
+    $contenu = ob_get_clean();
+    require RACINE . '/app/Views/layout.php';
+}

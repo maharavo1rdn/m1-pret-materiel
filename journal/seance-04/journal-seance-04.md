@@ -35,8 +35,8 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 | Heure | Partie | Actions réalisées                                                                           | Difficulté rencontrée | Solution trouvée |
 | ----- | ------ | ------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
 | 9h    | 1      | Initialisation du dossier séance 4 et écriture des fonctions tous, trouver, disponible, ... |                       |                  |
-|       | 2      |                                                                                             |                       |                  |
-|       | 3      |                                                                                             |                       |                  |
+| 11h   | 2      | Chargement au tout début des classes avec autoload, test avec essai                         |                       |                  |
+| 14 h  | 3      |                                                                                             |                       |                  |
 |       | 4      |                                                                                             |                       |                  |
 |       | 5      |                                                                                             |                       |                  |
 |       | 6      |                                                                                             |                       |                  |
@@ -54,7 +54,7 @@ La limite à traiter c'est le fourre tout c'est à dire que l'on met tout les fi
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?** 
 
-> Réponse :
+> Réponse :`erreur()` est publique (et statique) parce qu'elle est appelée par le Router, qui n'est pas un contrôleur et n'a aucune instance à disposition au moment où il détecte un 404/405. Regrouper la validation dans le modèle centralise les règles métier en un seul endroit testable et réutilisable, tout en allégeant le contrôleur.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 

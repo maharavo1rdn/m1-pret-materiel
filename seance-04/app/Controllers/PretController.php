@@ -63,7 +63,7 @@ class PretController extends Controller
         $pret = $id > 0 ? Pret::deEquipement($id) : null;
 
         if ($id <= 0 || $pret === null) {
-            $this->erreur(404, 'Prêt introuvable.');
+            self::erreur(404, 'Prêt introuvable.');
             return;
         }
 
@@ -78,10 +78,10 @@ class PretController extends Controller
 
     public function rendre(int $id): void
     {
-        $pret = $id > 0 ? Pret::deEquipement($id) : null;
+        $pret = $id > 0 ? Pret::deEquipement(equipement_id: $id) : null;
 
         if ($id <= 0 || $pret === null) {
-            $this->erreur(404, 'Prêt introuvable.');
+            self::erreur(404, 'Prêt introuvable.');
             return;
         }
 

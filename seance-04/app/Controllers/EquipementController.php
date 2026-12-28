@@ -26,7 +26,7 @@ class EquipementController extends Controller
     {
         $equipement = Equipement::trouver($id);
         if ($equipement === null) {
-            $this->erreur(404, 'Équipement introuvable.');
+            self::erreur(404, 'Équipement introuvable.');
             return;
         }
 

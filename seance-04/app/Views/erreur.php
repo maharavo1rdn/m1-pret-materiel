@@ -1,7 +1,4 @@
 <?php
-// Variables attendues : $code (int), $message (string)
-// Le layout est déjà autour (navbar + footer) → ce gabarit = contenu central
-
 $libelles = [
     400 => 'Requête invalide',
     403 => 'Accès interdit',

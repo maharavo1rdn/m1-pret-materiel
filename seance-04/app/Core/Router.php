@@ -24,12 +24,12 @@ class Router
 
         foreach ($this->routes() as [$method_route, $route, $action]) {
             $motif = $this->construire_motif($route);
-            if (preg_match($motif, $request->path(), $trouve) !== 1) {
+            if (preg_match($motif, $request->chemin(), $trouve) !== 1) {
                 continue;
             }
             $path_connu = true;
 
-            if ($method_route !== $request->method()) {
+            if ($method_route !== $request->methode()) {
                 continue;
             }
 

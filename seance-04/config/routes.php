@@ -1,5 +1,9 @@
 <?php
+
+use App\Controllers\AccueilController;
+
 return [
+    ['GET',  '/', AccueilController::class, ''],
     ['GET',  '/equipements',          'action_liste'],
     ['GET',  '/equipements/{id}',     'action_detail'],
     ['GET',  '/prets/nouveau',        'action_formulaire'],

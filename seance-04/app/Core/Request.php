@@ -4,22 +4,32 @@ namespace App\Core;
 
 class Request
 {
-    private string $method;
-    private string $path;
+    private string $methode;
+    private string $chemin;
 
-    public function __construct(?string $method = null, ?string $path = null)
+    public function __construct(?string $methode = null, ?string $chemin = null)
     {
-        $this->method = $method ?? $_SERVER['REQUEST_METHOD'] ?? 'GET';
-        $this->path   = $path   ?? chemin_courant();
+        $this->methode = $methode ?? $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $this->chemin   = $chemin   ?? chemin_courant();
     }
 
-    public function method(): string
+    public function methode(): string
     {
-        return $this->method;
+        return $this->methode;
     }
 
-    public function path(): string
+    public function chemin(): string
     {
-        return $this->path;
+        return $this->chemin;
+    }
+    
+    public function get(string $cle): string
+    {
+        return trim((string) ($_GET[$cle] ?? ''));
+    }
+
+    public function post(string $cle): string
+    {
+        return trim((string) ($_POST[$cle] ?? ''));
     }
 }

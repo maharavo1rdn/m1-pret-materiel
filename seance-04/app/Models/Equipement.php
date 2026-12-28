@@ -6,6 +6,19 @@ use App\Core\Database;
 
 class Equipement
 {
+    public static function rechercher(string $q): array
+    {
+        global $pdo;
+
+        $stmt = $pdo->prepare(
+            "SELECT * FROM equipements
+            WHERE designation LIKE :q
+        ORDER BY reference"
+        );
+        $stmt->execute(['q' => '%' . $q . '%']);
+        return $stmt->fetchAll();
+    }
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connect()->prepare('SELECT * FROM equipements WHERE id = :id');

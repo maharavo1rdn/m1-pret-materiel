@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Models\Equipement;
+
+class AccueilController extends Controller
+{
+    public function index(): void
+    {
+        $q = $this->request->get('q');
+
+        $equipements = Equipement::tous($q);
+
+        $this->vue('liste', [
+            'equipements' => $equipements,
+            'q'           => $q,
+        ], 'Équipements');
+    }
+}

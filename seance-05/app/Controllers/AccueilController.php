@@ -4,20 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
+use Flight;
 
-class AccueilController extends Controller
+class AccueilController
 {
     public function index(): void
     {
-        $q = $this->request->get('q');
+        $q = Flight::request()->query->q;
 
         $equipements = Equipement::tous($q);
 
-        $this->vue('liste', [
+        Flight::render('liste', [
             'equipements' => $equipements,
             'q'           => $q,
-        ], 'Équipements');
+            'titre'       => 'Équipements'
+        ]);
     }
 }

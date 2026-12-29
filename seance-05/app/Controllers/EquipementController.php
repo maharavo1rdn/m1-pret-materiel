@@ -9,7 +9,7 @@ use App\Models\Equipement;
 use App\Models\Pret;
 use Flight;
 
-class EquipementController extends Controller
+class EquipementController
 {
     public function liste(): void
     {
@@ -17,26 +17,28 @@ class EquipementController extends Controller
 
         $equipements = Equipement::tous($q);
 
-        $this->vue('liste', [
+        Flight::render('liste', [
             'equipements' => $equipements,
             'q'           => $q,
-        ], 'Équipements');
+            'titre'       => 'Équipements'
+        ]);
     }
 
     public function detail(int $id): void
     {
         $equipement = Equipement::trouver($id);
         if ($equipement === null) {
-            self::erreur(404, 'Équipement introuvable.');
+            Controller::erreur(404, 'Équipement introuvable.');
             return;
         }
 
         $prets = Pret::prets($id);
 
-        $this->vue('detail', [
+        Flight::render('detail', [
             'equipement' => $equipement,
             'prets'      => $prets,
-            'success'    => $this->request->get('success') === '1',
-        ], $equipement['reference'] . ' · ' . $equipement['designation']);
+            'success'    => Flight::request()->query->success === '1',
+            'titre'      => $equipement['reference'] . ' · ' . $equipement['designation']
+        ]);
     }
 }

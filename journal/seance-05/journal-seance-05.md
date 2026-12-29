@@ -34,20 +34,20 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                        | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | -------------------------------------------------------- | --------------------- | ---------------- |
+| 9h    | 1      | Complétion du fichier composer.json et lancement du test |                       |                  |
+|       | 2      |                                                          |                       |                  |
+|       | 3      |                                                          |                       |                  |
+|       | 4      |                                                          |                       |                  |
+|       | 5      |                                                          |                       |                  |
+|       | 6      |                                                          |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : composer.lock contient les dépendances que le projet à besoin pour fonctionner(comme les package-lock.json sur javascript ou encore pom.xml pour un projet spring-boot). `composer install` sert à installer les dépendances exactement comme dans le composer.locktandis que `composer update` recherche les dernières versions autorisées par `composer.json` et met à jour `composer.lock`
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 

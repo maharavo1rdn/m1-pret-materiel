@@ -6,7 +6,7 @@ $tmpFile = sys_get_temp_dir() . '/m1_pret_test_' . uniqid() . '.sqlite';
 define('DB_FILE', $tmpFile);
 
 require __DIR__ . '/../config/config.php';
-require __DIR__ . '/../app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/helpers.php';
 
 use App\Core\Database;

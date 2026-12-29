@@ -5,10 +5,10 @@
 | **Numéro ETU**                            | ETU003193                                        |
 | **Nom et prénom**                         | RANDRIANOROSON Mitanasoa Maharavo                |
 | **Date**                                  | 29 décembre 2026                                 |
-| **Durée réelle**                          |                                                  |
+| **Durée réelle**                          | 3 heures                                         |
 | **Dépôt public**                          | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**                  | `journal/seance-05/journal-seance-05.md`         |
-| **Dernier commit**                        |                                                  |
+| **Dernier commit**                        | 87bebdf604c0120726d062fb0d425c62c653fdd7         |
 | **Système et version de Composer et PHP** | Ubuntu 24, Composer 2.9.2, PHP 8.3.6             |
 
 ---
@@ -296,4 +296,4 @@ This message shows that your installation appears to be working correctly.
 - [x] Journal placé dans `journal/seance-05/` du dépôt public
 - [x] Captures dans `journal/seance-05/captures/`
 - [x] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] Tag `seance-05` créé et poussé

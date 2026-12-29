@@ -11,7 +11,7 @@ class AccueilController
 {
     public function index(): void
     {
-        $q = Flight::request()->query->q;
+        $q = Flight::request()->query->q ?? '';
 
         $equipements = Equipement::tous($q);
 

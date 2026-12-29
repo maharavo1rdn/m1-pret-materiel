@@ -34,14 +34,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                        | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | -------------------------------------------------------- | --------------------- | ---------------- |
-| 9h    | 1      | Complétion du fichier composer.json et lancement du test |                       |                  |
-| 9h15  | 2      |                                                          |                       |                  |
-|       | 3      |                                                          |                       |                  |
-|       | 4      |                                                          |                       |                  |
-|       | 5      |                                                          |                       |                  |
-|       | 6      |                                                          |                       |                  |
+| Heure | Partie | Actions réalisées                                                          | Difficulté rencontrée | Solution trouvée                             |
+| ----- | ------ | -------------------------------------------------------------------------- | --------------------- | -------------------------------------------- |
+| 9h    | 1      | Complétion du fichier composer.json et lancement du test                   |                       |                                              |
+| 9h15  | 2      | Utilisation du routeur de Flight et affichage des erreurs dans `index.php` | affichage les erreurs | demander à l'ia comment afficher les erreurs |
+|       | 3      |                                                                            |                       |                                              |
+|       | 4      |                                                                            |                       |                                              |
+|       | 5      |                                                                            |                       |                                              |
+|       | 6      |                                                                            |                       |                                              |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée le contrôleur en faisant `AccueilController::class` . 
+On a une erreur 500: # 500 Internal Server Error App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-05/vendor/flightphp/core/flight/core/Dispatcher.php on line 344
+**Flight passe toujours les paramètres capturés dans l'URL comme des `string`** — même quand la route contraint avec `@id:[0-9]+`. Le regex `[0-9]+` **valide** que ce sont des chiffres, mais la valeur transmise reste la **chaîne** `"3"`, pas l'entier `3`.
+
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -65,16 +68,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 3. Vérifications des routes avec Flight
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| Test                                                                 | Résultat observé                        | Conforme à l'attendu ? |
+| -------------------------------------------------------------------- | --------------------------------------- | ---------------------- |
+| `GET /`                                                              | page d'accueil                          | oui                    |
+| `GET /equipements/2`                                                 | page détail de l'équipement avec l'id 2 | oui                    |
+| `GET /equipements/abc`                                               | erreur 404 not found                    | oui                    |
+| `GET /equipements/999`                                               |                                         |                        |
+| `POST /prets/nouveau` avec des données invalides                     |                                         |                        |
+| `POST /prets/nouveau` avec des données valides (code de redirection) |                                         |                        |
+| `GET /prets/3/retour` (route déclarée en POST seulement)             |                                         |                        |
+| `php tests/modeles.php`                                              |                                         |                        |
 
 ---
 
@@ -92,25 +95,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  minutes
+- **Prompt envoyé** : différence entre Flight:app() et Flight::start()
+- **Réponse retenue (résumé)** :`Flight::app()` permet de récupérer l’instance de l’application, tandis que `Flight::start()` lance le traitement de la requête HTTP.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test navigateur
+- **Apprentissage (une phrase, avec vos mots)** :`Flight::app()` permet d’accéder à l’application, alors que `Flight::start()` permet de la démarrer
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes
+- **Prompt envoyé** : Comment afficher les erreurs dans le navigateur ?
+- **Réponse retenue (résumé)** : Flight **intercepte** les erreurs/exceptions via son gestionnaire interne (`error`, `notFound`) → si `display_errors` est actif, PHP affiche le message pour les erreurs **hors Flight**, mais dès qu'une exception est levée **dans une route/contrôleur**, Flight l'attrape et renvoie une **réponse 500 générique** → page blanche. **Solution** : surcharger le gestionnaire avec **`Flight::map('error', fn(Throwable $e) => …)`** avant `Flight::start()` → on affiche **message, fichier, ligne, trace**
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Vérification effectuée (documentation, test, relecture du code)** : test dans la navigateur
+- **Apprentissage (une phrase, avec vos mots)** : Flight **capture** les exceptions levées dans les routes → `display_errors` ne suffit pas, il faut **surcharger `Flight::map('error', …)`** pour voir le vrai message
 
 ---
 
@@ -118,9 +119,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| Message d'erreur exact                                                                                                                                                                                                          | Cause trouvée                                                               | Correction                                                                   | Comment l'éviter |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------- |
+| App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in /opt/lampp/htdocs/ITU/M1/m1-pret-materiel/seance-05/vendor/flightphp/core/flight/core/Dispatcher.php on line 344 | Flight passe toujours les paramètres capturés dans l'URL comme des `string` | enlever le type dans l'argument du contrôleur et cast en int dans la méthode |                  |
 
 ---
 

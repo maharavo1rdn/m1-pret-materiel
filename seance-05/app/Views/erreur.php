@@ -8,7 +8,7 @@ $libelles = [
 ];
 $libelle = $libelles[$code] ?? 'Erreur';
 ?>
-<main class="container py-5">
+<main class="container-fluid py-5">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
             <div class="card border-0 shadow-sm text-center">
@@ -31,17 +31,15 @@ $libelle = $libelles[$code] ?? 'Erreur';
 
                 </div>
             </div>
-
-            <?php if (!empty($trace)): ?>
-                <details class="mt-4">
-                    <summary class="text-body-secondary small" style="cursor: pointer;">
-                        Détails techniques
-                    </summary>
-                    <pre class="bg-body-tertiary p-3 mt-2 small"
-                         style="max-height: 400px; overflow: auto;"><code><?= e($trace) ?></code></pre>
-                </details>
-            <?php endif; ?>
-
         </div>
     </div>
+
+    <?php if (!empty($trace)): ?>
+        <div class="row mt-4">
+            <div class="col-12">
+                <pre class="bg-body-tertiary p-3 small mb-0"
+                     style="min-height: 60vh; overflow: auto;"><code><?= e($trace) ?></code></pre>
+            </div>
+        </div>
+    <?php endif; ?>
 </main>

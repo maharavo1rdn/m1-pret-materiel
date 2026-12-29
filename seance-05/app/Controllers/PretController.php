@@ -44,7 +44,7 @@ class PretController
 
         if (empty($errors)) {
             if (Pret::enregistrer($valeurs)) {
-                Flight::redirect('equipements/' . $valeurs['equipement'] . '?success=1');
+                Flight::redirect('/equipements/' . $valeurs['equipement'] . '?success=1');
                 return;
             }
             $errors[] = "Impossible d'enregistrer le prêt. L'équipement n'est peut-être plus disponible.";
@@ -63,8 +63,9 @@ class PretController
         ], 'Nouveau prêt');
     }
 
-    public function formulaire_retour(int $id): void
+    public function formulaire_retour($id): void
     {
+        $id = (int) $id;
         $pret = $id > 0 ? Pret::deEquipement($id) : null;
 
         if ($id <= 0 || $pret === null) {
@@ -81,8 +82,9 @@ class PretController
         ], 'Retour du prêt');
     }
 
-    public function rendre(int $id): void
+    public function rendre($id): void
     {
+        $id = (int) $id;
         $pret = $id > 0 ? Pret::deEquipement(equipement_id: $id) : null;
 
         if ($id <= 0 || $pret === null) {
@@ -95,7 +97,7 @@ class PretController
 
         if (empty($errors)) {
             if (Pret::rendre($id, $date_effective)) {
-                Flight::redirect('equipements/' . $id . '?retour=1');
+                Flight::redirect('/equipements/' . $id . '?retour=1');
                 return;
             }
             $errors[] = "Impossible d'enregistrer le retour. Le prêt est peut-être déjà clôturé.";

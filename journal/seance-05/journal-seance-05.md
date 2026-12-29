@@ -34,14 +34,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                          | Difficulté rencontrée | Solution trouvée                             |
-| ----- | ------ | -------------------------------------------------------------------------- | --------------------- | -------------------------------------------- |
-| 9h    | 1      | Complétion du fichier composer.json et lancement du test                   |                       |                                              |
-| 9h15  | 2      | Utilisation du routeur de Flight et affichage des erreurs dans `index.php` | affichage les erreurs | demander à l'ia comment afficher les erreurs |
-|       | 3      |                                                                            |                       |                                              |
-|       | 4      |                                                                            |                       |                                              |
-|       | 5      |                                                                            |                       |                                              |
-|       | 6      |                                                                            |                       |                                              |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                              | Difficulté rencontrée | Solution trouvée                             |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------- |
+| 9h    | 1      | Complétion du fichier composer.json et lancement du test                                                                                                                                                                                                                       |                       |                                              |
+| 9h15  | 2      | Utilisation du routeur de Flight et affichage des erreurs dans `index.php`                                                                                                                                                                                                     | affichage les erreurs | demander à l'ia comment afficher les erreurs |
+| 11h   | 3      | Implémentation des méthodes `afficher`en se basant sur `Flight::render` et `erreur`, gestion des pages not found et affichage des erreurs, adaptation des méthodes dans les contrôleurs pour utiliser `Flight::request()->data` et `Flight::request()->data`, des redirections |                       |                                              |
+|       | 4      |                                                                                                                                                                                                                                                                                |                       |                                              |
+|       | 5      |                                                                                                                                                                                                                                                                                |                       |                                              |
+|       | 6      |                                                                                                                                                                                                                                                                                |                       |                                              |
 
 ### Questions posées par le TP
 
@@ -188,10 +188,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
 - [ ] Captures dans `journal/seance-05/captures/`
 - [ ] Sources placées dans `seance-05/`, commits poussés
 - [ ] Tag `seance-05` créé et poussé

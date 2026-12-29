@@ -26,8 +26,9 @@ class EquipementController
         );
     }
 
-    public function detail(int $id): void
+    public function detail($id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
         if ($equipement === null) {
             erreur(404, 'Équipement introuvable.');

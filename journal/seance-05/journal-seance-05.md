@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 9h15  | 2      | Utilisation du routeur de Flight et affichage des erreurs dans `index.php`                                                                                                                                                                                                     | affichage les erreurs | demander à l'ia comment afficher les erreurs |
 | 11h   | 3      | Implémentation des méthodes `afficher`en se basant sur `Flight::render` et `erreur`, gestion des pages not found et affichage des erreurs, adaptation des méthodes dans les contrôleurs pour utiliser `Flight::request()->data` et `Flight::request()->data`, des redirections |                       |                                              |
 | 12h   | 4      | Complétion du tableau comparatif                                                                                                                                                                                                                                               |                       |                                              |
-|       | 5      |                                                                                                                                                                                                                                                                                |                       |                                              |
+| 12h30 | 5      | Testes avec curl                                                                                                                                                                                                                                                               |                       |                                              |
 |       | 6      |                                                                                                                                                                                                                                                                                |                       |                                              |
 Tableau comparatif
 
@@ -75,30 +75,110 @@ On a une erreur 500: # 500 Internal Server Error App\Controllers\EquipementContr
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : le Router de Flight regroupe les routes par méthode (`routesByMethod`) pour un lookup rapide, ajoute automatiquement `HEAD`/`OPTIONS`, gère les **groupes** et **middlewares**, capture la route « URL match mais méthode KO » dans `executedRoute` pour distinguer **404 vs 405**, et supporte les **alias d'URL** — là où le nôtre faisait un simple `preg_match` linéaire sans ces subtilités. **Apport du code source** : il révèle les **décisions réelles** que la doc survole (comment `@id:[0-9]+` devient `(?P<id>[0-9]+)`, où le 404 est **vraiment** décidé — dans l'Engine, pas le Router, la gestion de `HEAD`/`OPTIONS`, la distinction 404/405 via `executedRoute`)
 
 ---
 
 ## 3. Vérifications des routes avec Flight
 
-| Test                                                                 | Résultat observé                        | Conforme à l'attendu ? |
-| -------------------------------------------------------------------- | --------------------------------------- | ---------------------- |
-| `GET /`                                                              | page d'accueil                          | oui                    |
-| `GET /equipements/2`                                                 | page détail de l'équipement avec l'id 2 | oui                    |
-| `GET /equipements/abc`                                               | erreur 404 not found                    | oui                    |
-| `GET /equipements/999`                                               |                                         |                        |
-| `POST /prets/nouveau` avec des données invalides                     |                                         |                        |
-| `POST /prets/nouveau` avec des données valides (code de redirection) |                                         |                        |
-| `GET /prets/3/retour` (route déclarée en POST seulement)             |                                         |                        |
-| `php tests/modeles.php`                                              |                                         |                        |
+| Test                                                                 | Résultat observé                                       | Conforme à l'attendu ? |
+| -------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------- |
+| `GET /`                                                              | page d'accueil                                         | oui                    |
+| `GET /equipements/2`                                                 | page détail de l'équipement avec l'id 2                | oui                    |
+| `GET /equipements/abc`                                               | erreur 404 not found                                   | oui                    |
+| `GET /equipements/999`                                               | erreur 404 not found car cette équipement n'existe pas | oui                    |
+| `POST /prets/nouveau` avec des données invalides                     | rediriger vers le formulaire avec les erreurs          | oui                    |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303                                                    | oui                    |
+| `GET /prets/3/retour` (route déclarée en POST seulement)             | erreur 405 car la méthode HTTP n'est pas autorisée     | oui                    |
+| `php tests/modeles.php`                                              | tous les testes passent                                | oui                    |
+
 
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : 
+```php
+$regex = preg_replace_callback(
+    '#@([\w]+)(:([^/\(\)]*))?#',
+    static function ($matches) use (&$ids) {
+        $ids[$matches[1]] = null;
+
+        if (isset($matches[3])) {
+            return '(?P<' . $matches[1] . '>' . $matches[3] . ')';
+        }
+
+        return '(?P<' . $matches[1] . '>[^/\?]+)';
+    },
+    $regex
+);
+```
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : `404`  
+  ```php
+
+public function route(Request $request)
+{
+    $requestMethod = $request->method;
+    $requestUrl = $request->url;
+
+    foreach ($this->routes as $route) {
+        if ($route->matchUrl($requestUrl, $this->caseSensitive) && !$route->matchMethod($requestMethod)) {
+			$this->executedRoute = $route; // Capture for 405 error in Engine
+
+			// Don't return false yet, continue checking for other potential matches
+        }
+    }
+
+    return false; //ici
+}
+  ```
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 
+  Séance 4 : `header('Location: …'); exit;` envoie un **302 Found** implicite sans vérifier `headers_sent()`, avec `url()` pour normaliser le chemin. Flight : `Flight::redirect()` envoie un **303 See Other** par défaut
+  Dans `Engine.php` 
+
+  ```php
+  public function _redirect(string $url, int $code = 303): void
+
+{
+
+$base = $this->get('flight.base_url');
+
+  
+
+if ($base === null) {
+
+$base = $this->request()->base;
+
+}
+
+  
+
+// Append base url to redirect url
+
+if ($base !== '/' && strpos($url, '://') === false) {
+
+$url = $base . preg_replace('#/+#', '/', '/' . $url);
+
+}
+
+  
+
+$this->triggerEvent('flight.redirect', $url, $code);
+
+  
+
+$this->response()
+
+->clearBody()
+
+->status($code)
+
+->header('Location', $url)
+
+->send();
+
+}
+  ```
 
 ---
 

@@ -7,12 +7,13 @@ namespace App\Controllers;
 use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
 class EquipementController extends Controller
 {
     public function liste(): void
     {
-        $q = $this->request->get('q');
+        $q = trim((string) (Flight::request()->query->q ?? ''));
 
         $equipements = Equipement::tous($q);
 

@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées                                        | Difficulté rencontrée | Solution trouvée |
 | ----- | ------ | -------------------------------------------------------- | --------------------- | ---------------- |
 | 9h    | 1      | Complétion du fichier composer.json et lancement du test |                       |                  |
-|       | 2      |                                                          |                       |                  |
+| 9h15  | 2      |                                                          |                       |                  |
 |       | 3      |                                                          |                       |                  |
 |       | 4      |                                                          |                       |                  |
 |       | 5      |                                                          |                       |                  |

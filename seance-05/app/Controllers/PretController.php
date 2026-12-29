@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 use Flight;
@@ -13,18 +12,21 @@ class PretController
 {
     public function formulaire(): void
     {
-        Flight::render('formulaire', [
-            'equipements'   => Equipement::disponibles(),
-            'equipement_id' => (int) Flight::request()->query->equipement_id,
-            'emprunteur'    => '',
-            'email'         => '',
-            'equipement'    => 0,
-            'date_sortie'   => '',
-            'date_retour'   => '',
-            'remarques'     => '',
-            'errors'        => [],
-            'titre'         => 'Nouveau prêt'
-        ]);
+        afficher(
+            'formulaire',
+            [
+                'equipements'   => Equipement::disponibles(),
+                'equipement_id' => (int) Flight::request()->query->equipement_id,
+                'emprunteur'    => '',
+                'email'         => '',
+                'equipement'    => 0,
+                'date_sortie'   => '',
+                'date_retour'   => '',
+                'remarques'     => '',
+                'errors'        => [],
+            ],
+            'Nouveau prêt'
+        );
     }
 
     public function enregistrer(): void
@@ -48,7 +50,7 @@ class PretController
             $errors[] = "Impossible d'enregistrer le prêt. L'équipement n'est peut-être plus disponible.";
         }
 
-        Flight::render('formulaire', [
+        afficher('formulaire', [
             'equipements'   => Equipement::disponibles(),
             'equipement_id' => $valeurs['equipement'],
             'emprunteur'    => $valeurs['emprunteur'],
@@ -66,11 +68,11 @@ class PretController
         $pret = $id > 0 ? Pret::deEquipement($id) : null;
 
         if ($id <= 0 || $pret === null) {
-            Controller::erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
             return;
         }
 
-        Flight::render('retour', [
+        afficher('retour', [
             'pret'           => $pret,
             'equipement_id'  => $id,
             'date_effective' => date('Y-m-d'),
@@ -84,7 +86,7 @@ class PretController
         $pret = $id > 0 ? Pret::deEquipement(equipement_id: $id) : null;
 
         if ($id <= 0 || $pret === null) {
-            Controller::erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
             return;
         }
 
@@ -99,7 +101,7 @@ class PretController
             $errors[] = "Impossible d'enregistrer le retour. Le prêt est peut-être déjà clôturé.";
         }
 
-        Flight::render('retour', [
+        afficher('retour', [
             'pret'           => $pret,
             'equipement_id'  => $id,
             'date_effective' => $date_effective ?: date('Y-m-d'),
@@ -110,7 +112,7 @@ class PretController
     public function retard(): void
     {
         $retards = Pret::enRetard();
-        Flight::render(
+        afficher(
             'retard',
             ['retards' => $retards],
             'Prêts en retard'

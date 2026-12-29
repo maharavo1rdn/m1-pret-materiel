@@ -41,3 +41,42 @@ function rendre_vue(string $gabarit, array $donnees = [], string $titre = ''): v
     $contenu = ob_get_clean();
     require RACINE . '/app/Views/layout.php';
 }
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    ob_start();
+    Flight::render($gabarit, $donnees);
+    $contenu = ob_get_clean();
+
+    Flight::render('layout', [
+        'contenu' => $contenu,
+        'titre'   => $titre,
+    ]);
+}
+
+function erreur(int $code, string $message, ?Throwable $exception = null): never
+{
+    http_response_code($code);
+
+    $trace = null;
+    if ($exception !== null && defined('DEBUG') && DEBUG) {
+        $trace = get_class($exception) . ' : ' . $exception->getMessage() . "\n"
+            . $exception->getFile() . ':' . $exception->getLine() . "\n\n"
+            . $exception->getTraceAsString();
+    }
+
+    afficher('erreur', [
+        'code'    => $code,
+        'message' => $message,
+        'trace'   => $trace,
+    ], "$code — Erreur");
+
+    exit;
+}
+
+Flight::map('error', function (Throwable $error) {
+    erreur(500, 'Une erreur est survenue.', $error);
+});
+
+Flight::map('notFound', function () {
+    erreur(404, 'La page que vous recherchez est introuvable.');
+});

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 use Flight;
@@ -17,28 +16,34 @@ class EquipementController
 
         $equipements = Equipement::tous($q);
 
-        Flight::render('liste', [
-            'equipements' => $equipements,
-            'q'           => $q,
-            'titre'       => 'Équipements'
-        ]);
+        afficher(
+            'liste',
+            [
+                'equipements' => $equipements,
+                'q'           => $q,
+            ],
+            'Équipements'
+        );
     }
 
     public function detail(int $id): void
     {
         $equipement = Equipement::trouver($id);
         if ($equipement === null) {
-            Controller::erreur(404, 'Équipement introuvable.');
+            erreur(404, 'Équipement introuvable.');
             return;
         }
 
         $prets = Pret::prets($id);
 
-        Flight::render('detail', [
-            'equipement' => $equipement,
-            'prets'      => $prets,
-            'success'    => Flight::request()->query->success === '1',
-            'titre'      => $equipement['reference'] . ' · ' . $equipement['designation']
-        ]);
+        afficher(
+            'detail',
+            [
+                'equipement' => $equipement,
+                'prets'      => $prets,
+                'success'    => Flight::request()->query->success === '1',
+            ],
+            $equipement['reference'] . ' · ' . $equipement['designation']
+        );
     }
 }

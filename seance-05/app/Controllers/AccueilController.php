@@ -12,13 +12,11 @@ class AccueilController
     public function index(): void
     {
         $q = Flight::request()->query->q ?? '';
-
         $equipements = Equipement::tous($q);
 
-        Flight::render('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'q'           => $q,
-            'titre'       => 'Équipements'
-        ]);
+        ], 'Équipements');
     }
 }

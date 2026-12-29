@@ -25,16 +25,23 @@ $libelle = $libelles[$code] ?? 'Erreur';
                     </p>
 
                     <div class="d-flex justify-content-center gap-2">
-                        <a href="<?= e(url('/')) ?>" class="btn btn-primary">
-                            Accueil
-                        </a>
-                        <a href="<?= e(url('equipements')) ?>" class="btn btn-outline-secondary">
-                            Équipements
-                        </a>
+                        <a href="<?= e(url('/')) ?>" class="btn btn-primary">Accueil</a>
+                        <a href="<?= e(url('equipements')) ?>" class="btn btn-outline-secondary">Équipements</a>
                     </div>
 
                 </div>
             </div>
+
+            <?php if (!empty($trace)): ?>
+                <details class="mt-4">
+                    <summary class="text-body-secondary small" style="cursor: pointer;">
+                        Détails techniques
+                    </summary>
+                    <pre class="bg-body-tertiary p-3 mt-2 small"
+                         style="max-height: 400px; overflow: auto;"><code><?= e($trace) ?></code></pre>
+                </details>
+            <?php endif; ?>
+
         </div>
     </div>
 </main>

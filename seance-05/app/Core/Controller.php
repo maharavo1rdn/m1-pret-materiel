@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-use Flight;
-
 abstract class Controller
 {
     protected Request $request;
@@ -25,10 +23,4 @@ abstract class Controller
         exit;
     }
 
-    public static function erreur(int $code, string $message): never
-    {
-        http_response_code($code);
-        Flight::render('erreur', ['code' => $code, 'message' => $message, 'titre' => "$code — Erreur"]);
-        exit;
-    }
 }

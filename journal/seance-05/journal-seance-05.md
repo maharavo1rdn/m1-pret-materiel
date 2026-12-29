@@ -265,7 +265,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Part du travail assistée par l'IA** (estimation en %) : 40 %
 - **Résultat de l'installation de Docker (pour la séance 6)** :
   1.
-  2.
+maharavo@EliteBook755:~$ docker --version
+Docker version 29.4.1, build 055a478
+``
+  2. 
+maharavo@EliteBook755:~$ docker run hello-world
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
   3.
 - **Question à poser en début de séance 6** :
 

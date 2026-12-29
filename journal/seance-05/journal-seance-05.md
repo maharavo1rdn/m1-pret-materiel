@@ -41,7 +41,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 11h   | 3      | Implémentation des méthodes `afficher`en se basant sur `Flight::render` et `erreur`, gestion des pages not found et affichage des erreurs, adaptation des méthodes dans les contrôleurs pour utiliser `Flight::request()->data` et `Flight::request()->data`, des redirections |                       |                                              |
 | 12h   | 4      | Complétion du tableau comparatif                                                                                                                                                                                                                                               |                       |                                              |
 | 12h30 | 5      | Testes avec curl                                                                                                                                                                                                                                                               |                       |                                              |
-|       | 6      |                                                                                                                                                                                                                                                                                |                       |                                              |
+| 15h20 | 6      | Implémentation des méthodes liste_api et detail_api dans les contrôleurs et ajout des routes associées                                                                                                                                                                         |                       |                                              |
 Tableau comparatif
 
 | Fonction                               | Séance 4 (code écrit par vous)                                                                                                    | Séance 5 (Flight)                                                                     | Lignes supprimées (estimation) |
@@ -220,9 +220,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A, API JSON
+- **Démarche suivie** : Réutilisation des fonctions liste et detail dans `EquipementController` mais retourne un json par `Flight::json([data], httpcode)`. 
+- **Résultat** (captures dans `journal/seance-05/captures/`) :404.png,liste_equipements.png, equipement_detail.png
 - **Limites constatées** :
 
 ---
@@ -231,36 +231,38 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Facilite la gestion des dépendances: déclaration, téléchargement et mise à jour
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> composer.lock sert à dire aux prochains dev que voici les dépendances que le projet à besoin pour fonctionner(liste de tous les dépendances) donc il faut le versionner tandis que vendor est le dossier qui contient ces fichiers, donc il est regénerable  via `composer install`. Ça alourdit le dépôt .git  de plus il peut contenir des fichiers sensibles 
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight stocke le callback `[Classe::class, 'méthode']` comme dans  `Flight::route('GET /equipement/@id', [EquipementController::class, 'detail'])`, puis l'Engine l'invoque par réflexion (`ReflectionMethod::invokeArgs`)
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Les paramètres d'URL arrivent en `string` sur Flight** : le Router laisse `matchUrl()` capturer `@id:[0-9]+` dans `(?P<id>[0-9]+)` et transmet la valeur sans jamais la caster ce qui entraîne des erreurs
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les requêtes CRUD qui devraient normalement gérer par les ORM mais que l'on écrit encore en requête .sql
+> Le rendu en deux temps (layout + gabarit `Flight::render()` n'affiche qu'un seul fichier , c'est à nous d'écrire `afficher()` avec `ob_start()` + `ob_get_clean()` pour capturer le gabarit puis l'insérer dans `layout.php` avec `$contenu` et `$titre`.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> + Utilisation des méthodes qui existent déjà
+> -  Il impose ses propres normes et syntaxes et nécessitent de gérer les dépendances selon l'environnement
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : fonctionnement claire du routage de Flight et des méthodes callback
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
 - **Résultat de l'installation de Docker (pour la séance 6)** :
   1.
   2.
@@ -269,13 +271,13 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                         | 1   | 2   | 3   | 4   |
+| ------------------------------------------------------------------ | --- | --- | --- | --- |
+| Utiliser Composer (`require`, `install`, `dump-autoload`)          | ☐   | ☐   | ☐   | x   |
+| Déclarer des routes avec contraintes                               | ☐   | ☐   | x   | ☐   |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐   | ☐   | x   | ☐   |
+| Lire le code source d'une bibliothèque                             | ☐   | ☐   | x   | ☐   |
+| Comparer code maison et framework                                  | ☐   | ☐   | x   | ☐   |
 
 ---
 
@@ -285,6 +287,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
 - [ ] Tag `seance-05` créé et poussé

@@ -204,7 +204,7 @@ OK      rendre() remet l'équipement à 'Disponible'
 | 15h   | 3      | ajout du fichier docker-compose.yml et modification des fichiers concernés |                       |                  |
 | 16h   | 4      | test des commandes docker compose down et docker compose down -v           |                       |                  |
 | 16h15 | 5      | modification du composer.json et re build de l'application                 |                       |                  |
-|       | 6      |                                                                            |                       |                  |
+| 19h   | 6      | multi staging                                                              |                       |                  |
 
 ### Questions posées par le TP
 
@@ -352,6 +352,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  test
 - **Apprentissage (une phrase, avec vos mots)** : le **Dockerfile** construit **une image** (instructions → moule), le **compose** orchestre **des conteneurs** à partir d'images (services, ports, volumes, env → plan de lancement) — les deux sont **complémentaires** et `docker compose up --build` enchaîne build + up en une commande.
+### Échange n° 4
+
+- **Partie / niveau** :  partie 6, niveau 3
+- **Essai seul avant le prompt (durée, résultat)** :  10 minutes
+- **Prompt envoyé** :  comment fonctionne le multistaging ?
+- **Réponse retenue (résumé)** :Un **multi-stage build** = un Dockerfile avec **plusieurs instructions `FROM`** → plusieurs **stages** (étapes) successifs. Chaque stage a sa **propre image de base** et son propre système de fichiers, mais **seul le dernier stage** produit l'image finale. On **copie des fichiers d'un stage à l'autre** avec **`COPY --from=<nom_ou_index> <source> <destination>`** — cela permet de **récupérer uniquement le résultat** d'un stage précédent (ex : `vendor/` installé par Composer) **sans** embarquer les outils qui ont servi à le produire. **Pattern classique** : stage 1 `builder` (`FROM composer:2 AS builder`) qui installe les dépendances + prépare `/app`, puis stage 2 `runtime` (`FROM php:8.3-apache`) qui fait `COPY --from=builder /app /var/www/html` → l'image finale contient **le code + `vendor/`**, mais **ni Composer ni Git** (restés dans le stage `builder`). Bénéfices : image **plus légère** (~100 Mo en moins), **surface d'attaque réduite** (pas d'outils de build au runtime), **démarrage plus rapide**. On peut cibler un stage précis avec `docker build --target builder` pour **déboguer** le stage intermédiaire (sinon, une erreur dans le stage 1 est peu visible dans le stage 2).
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : un multi-stage build, c'est plusieurs `FROM` dans le même Dockerfile. Le dernier stage devient l'image finale, et **`COPY --from=<stage>`** permet de récupérer uniquement le résultat (code + `vendor/`) d'un stage précédent sans embarquer les outils de build pour avoir une image plus légère
 
 ---
 
@@ -367,10 +376,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  modification du DockerFile
 - **Résultat** (captures dans `journal/seance-06/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Un stage dépend d'un ancien stage s'il utilise `COPY --from=` entre eux, donc si un échoue alors le build s'arrête
 
 ---
 
@@ -428,5 +437,5 @@ La taille des images peuvent être très volumineux
 - [x] Numéro ETU renseigné en tête de journal  
 - [x] Journal placé dans `journal/seance-06/` du dépôt public  
 - [ ] Captures dans `journal/seance-06/captures/`  
-- [ ] Sources placées dans `seance-06/`, commits poussés  
+- [x] Sources placées dans `seance-06/`, commits poussés  
 - [ ] Tag `seance-06` créé et poussé

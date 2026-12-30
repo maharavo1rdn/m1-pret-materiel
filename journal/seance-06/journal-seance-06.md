@@ -5,10 +5,10 @@
 | **Numéro ETU**                   | ETU003193                                        |
 | **Nom et prénom**                | RANDRIANOROSON Mitanasoa Maharavo                |
 | **Date**                         | 30 décembre 2026                                 |
-| **Durée réelle**                 |                                                  |
+| **Durée réelle**                 | 4 heures                                         |
 | **Dépôt public**                 | https://github.com/maharavo1rdn/m1-pret-materiel |
 | **Chemin de ce journal**         | `journal/seance-06/journal-seance-06.md`         |
-| **Dernier commit**               |                                                  |
+| **Dernier commit**               | 75ba84b06e9c365a145b2af8bdcdcc188d62af82         |
 | **Système et version de Docker** | Ubuntu 24, docker 29.4.1,                        |
 
 ---
@@ -438,4 +438,4 @@ La taille des images peuvent être très volumineux
 - [x] Journal placé dans `journal/seance-06/` du dépôt public  
 - [ ] Captures dans `journal/seance-06/captures/`  
 - [x] Sources placées dans `seance-06/`, commits poussés  
-- [ ] Tag `seance-06` créé et poussé
+- [x] Tag `seance-06` créé et poussé

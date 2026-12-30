@@ -197,14 +197,14 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                             | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :------------------------------------------------------------ | :-------------------- | :--------------- |
-| 13h   | 1      | exécution des commandes                                       |                       |                  |
-| 14h   | 2      | configuration du fichier Dockerfile et build de l'application |                       |                  |
-|       | 3      |                                                               |                       |                  |
-|       | 4      |                                                               |                       |                  |
-|       | 5      |                                                               |                       |                  |
-|       | 6      |                                                               |                       |                  |
+| Heure | Partie | Actions réalisées                                                          | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 13h   | 1      | exécution des commandes                                                    |                       |                  |
+| 14h   | 2      | configuration du fichier Dockerfile et build de l'application              |                       |                  |
+| 15h   | 3      | ajout du fichier docker-compose.yml et modification des fichiers concernés |                       |                  |
+|       | 4      |                                                                            |                       |                  |
+|       | 5      |                                                                            |                       |                  |
+|       | 6      |                                                                            |                       |                  |
 
 ### Questions posées par le TP
 
@@ -222,7 +222,9 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : Pour éviter qu'à on doit tout rebuilder(même code utiliser pour tous les environnements prod, preprod et test mais les variables changent) mais seulement configurer l'environnement. Ensuite ne pas divulger des informations sensibles telles que les mots de passe ou bien les clés api
+> `docker compose down` arrête le conteneur tandis `docker compose down -v` arrête le conteneur en supprimant tout les volumes(bases de données)
+
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -264,7 +266,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie / niveau** :  partie 1, niveau 1
-- **Essai seul avant le prompt (durée, résultat)** :  10 minuts
+- **Essai seul avant le prompt (durée, résultat)** :  10 minutes
 - **Prompt envoyé** :  à quoi sert l'option --rm et -v ?
 - **Réponse retenue (résumé)** :  **`--rm`** supprime automatiquement le conteneur dès qu'il s'arrête — sans lui, le conteneur reste en `Exited` dans `docker ps -a` et il faut `docker rm` à la main. **`-v <hôte>:<conteneur>`** monte un dossier de la machine hôte dans le conteneur : les fichiers sont partagés en temps réel. Combiné avec **`-w /app`** (répertoire de travail), `docker run --rm -v "$(pwd)":/app -w /app composer:2 install` exécute `composer install` dans un conteneur isolé mais installe `vendor/` dans ton dossier local → tu récupères les dépendances chez toi sans installer PHP/Composer sur ta machine.
 - **Réponse rejetée ou modifiée, avec la raison** :  
@@ -273,15 +275,32 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
+- **Partie / niveau** :  Partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :  10 minutes
+- **Prompt envoyé** :  Comment écrire un service sur docker et avoir l'environnement sur php ?  Donne des exemples complets pour ces fichiers concernés et les modifications à effectuer dans le DockerFile
 - **Réponse retenue (résumé)** :  
+  - **`docker-compose.yml`** : service `web` avec `build: .`, `ports: - "8080:80"` (hôte:conteneur), `environment: DB_FILE: /var/www/html/data/pret.sqlite` (injecté comme var d'env), `volumes: - donnees:/var/www/html/data` (volume **nommé** pour persister la base), et déclaration `volumes: donnees:` au top-level.
+    
+- **`Dockerfile`** : `EXPOSE 80`
+    
+- **`config/config.php`** : lire `DB_FILE` via **`getenv('DB_FILE')`** avec fallback sur `RACINE . '/data/pret.sqlite'` (valeur par défaut de la séance 5), en gardant `if (!defined('DB_FILE'))` pour la compatibilité avec `tests/modeles.php`.
+    
+- **`docker/entrypoint.sh`** : utiliser `$DB_FILE` (variable d'env) au lieu du chemin codé en dur pour tester l'existence de la base.
+    
+- **Lancement** : `docker compose up --build` → `http://localhost:8080`, base persistée dans le volume nommé `donnees` (survit à `docker compose down`, supprimé par `down -v`).
+  
 - **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : Docker Compose relie les pièces (image, port, env, volume) en un seul fichier — `getenv('DB_FILE')` dans `config.php` fait le pont entre l'**environnement du conteneur** et la **config PHP**, et un **volume nommé** garantit que la base SQLite survit aux redémarrages sans dépendre d'un chemin local.
+### Échange n° 3
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** :  partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :  10 minutes
+- **Prompt envoyé** :  différence entre le dockerfile et docker-compose.yml ?
+- **Réponse retenue (résumé)** :Le **Dockerfile** est une suite d'**instructions** (`FROM`, `RUN`, `COPY`, `ENV`, `EXPOSE`, `ENTRYPOINT`, `CMD`…) qui **construit une image** (le « moule ») — commande `docker build` ou `docker compose build`. Le **`docker-compose.yml`** est un fichier **YAML déclaratif** qui **orchestre des conteneurs** à partir d'images (construites ou tirées) : il déclare les **services**, les **ports** mappés (`ports:`), les **volumes**, les **variables d'environnement** (`environment:`), les réseaux, les dépendances entre services (`depends_on`) — commande `docker compose up`. Dans le projet : le Dockerfile installe PHP + Apache + Composer + copie le code + configure Apache ; le compose lance un service `web` depuis cette image avec `ports: "8080:80"`, `DB_FILE` en env, et un volume nommé `donnees`. **`docker compose up --build`** enchaîne les deux (build via le Dockerfile puis up via le compose).
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : le **Dockerfile** construit **une image** (instructions → moule), le **compose** orchestre **des conteneurs** à partir d'images (services, ports, volumes, env → plan de lancement) — les deux sont **complémentaires** et `docker compose up --build` enchaîne build + up en une commande.
 
 ---
 
@@ -289,9 +308,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-| :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Message d'erreur exact                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Cause trouvée | Correction | Comment l'éviter |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------ | :--------- | :--------------- |
+| ```<br>Exception : Erreur lors de l'ajout du prêt : SQLSTATE[HY000]: General error: 8 attempt to write a readonly database<br>/var/www/html/app/Models/Pret.php:132<br><br>#0 /var/www/html/app/Controllers/PretController.php(46): App\Models\Pret::enregistrer(Array)<br>#1 /var/www/html/vendor/flightphp/core/flight/core/Dispatcher.php(344): App\Controllers\PretController->enregistrer()<br>#2 /var/www/html/vendor/flightphp/core/flight/Engine.php(659): flight\core\Dispatcher->execute(Array, Array)<br>#3 /var/www/html/vendor/flightphp/core/flight/core/FilteredCallable.php(52): flight\Engine->_start()<br>#4 /var/www/html/vendor/flightphp/core/flight/core/Dispatcher.php(105): flight\core\FilteredCallable->__invoke()<br>#5 /var/www/html/vendor/flightphp/core/flight/Engine.php(149): flight\core\Dispatcher->run('start', Array)<br>#6 /var/www/html/vendor/flightphp/core/flight/Flight.php(122): flight\Engine->__call('start', Array)<br>#7 /var/www/html/public/index.php(13): Flight::__callStatic('start', Array)<br>#8 {main}<br>``` |               |            |                  |
 
 ---
 

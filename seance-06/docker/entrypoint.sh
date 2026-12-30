@@ -3,9 +3,8 @@ set -e
 
 cd /var/www/html
 
-if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then
-    echo "Première exécution : création de la base"
-    runuser -u www-data -- php init.php
+if [ ! -f "$DB_FILE" ]; then
+    php /var/www/html/init.php
 fi
 
 exec "$@"

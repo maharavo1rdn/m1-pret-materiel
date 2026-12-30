@@ -203,7 +203,7 @@ OK      rendre() remet l'équipement à 'Disponible'
 | 14h   | 2      | configuration du fichier Dockerfile et build de l'application              |                       |                  |
 | 15h   | 3      | ajout du fichier docker-compose.yml et modification des fichiers concernés |                       |                  |
 | 16h   | 4      | test des commandes docker compose down et docker compose down -v           |                       |                  |
-| 1615  | 5      |                                                                            |                       |                  |
+| 16h15 | 5      | modification du composer.json et re build de l'application                 |                       |                  |
 |       | 6      |                                                                            |                       |                  |
 
 ### Questions posées par le TP
@@ -252,30 +252,61 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : à chaque modification, `composer install` sera alors reéxecuter car elle vient après COPY . .  la suite sera relancer car c'est une chaîne 
 
 ---
 
 ## 3\. Vérifications de l'application conteneurisée
 
-| Test                                                                             | Résultat observé | Conforme à l'attendu ? |
-| :------------------------------------------------------------------------------- | :--------------- | :--------------------- |
-| `docker compose up --build` : application accessible sur `http://localhost:8080` |                  |                        |
-| Logs du premier démarrage : création de la base                                  |                  |                        |
-| Logs d'un second démarrage : pas de recréation                                   |                  |                        |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ?    |                  |                        |
-| `docker compose down -v` puis `docker compose up` : état de la base              |                  |                        |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`)               |                  |                        |
-| `php tests/modeles.php` sur la machine hôte                                      |                  |                        |
+| Test                                                                             | Résultat observé                                          | Conforme à l'attendu ? |
+| :------------------------------------------------------------------------------- | :-------------------------------------------------------- | :--------------------- |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | application opérationnelle sur le port 8080 de ma machine | oui                    |
+| Logs du premier démarrage : création de la base                                  | Première exécution : création de la base                  | oui                    |
+| Logs d'un second démarrage : pas de recréation                                   | pas de nouvelle base créée                                | oui                    |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ?    | prêt encore présent                                       | oui                    |
+| `docker compose down -v` puis `docker compose up` : état de la base              | la base n'existe plus et est recréée au prochaine build   | oui                    |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`)               | application qui marche sur 8080                           | oui                    |
+| `php tests/modeles.php` sur la machine hôte                                      | tous les testes marchent                                  | oui                    |
 
 ---
 
 ## 4\. Expériences A et B (parties 4 et 5\)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  avec volume  `down` le prêt existe encore mais  avec `down -v` le prêt n'est plus là car le volume a été supprimé
-- **Expérience B : durée de la 2e construction sans modification** :  
+- **Expérience B : durée de la 2e construction sans modification** :  rapide, 5 secondes car aucun fichier n'a été modifié et les images sont mises en cache
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
-- **Expérience B : taille de l'image et couche la plus lourde** :
+	- une vue: couche recalculée : **`COPY . .`** et la suite(**`RUN composer dump-autoload --optimize …`**, **`COPY docker/entrypoint.sh`**,**`RUN chmod +x …`**, ...)
+	- composer.jsonla couche des dépendances a été recalculées car l'on a modifié le fichier qui les configure. Voici les couches modifiées : 
+COPY composer.json
+RUN composer install
+COPY . . 
+RUN dump-autoload   
+COPY entrypoint
+RUN chmod
+EXPOSE / ENTRYPOINT / CMD 
+- **Expérience B : taille de l'image et couche la plus lourde** : taille de l'image la plus lourde  mcr.microsoft.com/mssql/server:2022-latest 593MB
+  La couche la plus lourde : `RUN |1 ARG_MSSQL_PID=developer /bin/sh -c tar -h --no-same-owner -xf /install.tar` 1.39 GB
+  ```bash
+  docker history mcr.microsoft.com/mssql/server:2022-latest --format "{{.Size}}\t{{.CreatedBy}}" --no-trunc | sort -hr
+233MB	RUN |1 ARG_MSSQL_PID=developer /bin/sh -c EXTRA_APT_PACKAGES="" /tmp/install.sh # buildkit
+87.5MB	/bin/sh -c #(nop) ADD file:d025507456f1d7d19195885b1c02a346454d60c9348cbd3be92431f2d7e2666e in / 
+1.39GB	RUN |1 ARG_MSSQL_PID=developer /bin/sh -c tar -h --no-same-owner -xf /install.tar # buildkit
+0B	USER mssql
+0B	LABEL vendor=Microsoft com.microsoft.product=Microsoft SQL Server com.microsoft.version=16.0.4265.3
+0B	EXPOSE [1433/tcp]
+0B	ENV MSSQL_RPC_PORT=135
+0B	ENV MSSQL_PID=developer
+0B	ENV CONFIG_EDGE_BUILD=
+0B	ENTRYPOINT ["/opt/mssql/bin/launch_sqlservr.sh"]
+0B	CMD ["/opt/mssql/bin/sqlservr"]
+0B	/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04
+0B	/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu
+0B	/bin/sh -c #(nop)  CMD ["/bin/bash"]
+0B	/bin/sh -c #(nop)  ARG RELEASE
+0B	/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH
+0B	ARG ARG_MSSQL_PID=developer
+
+  ```
 
 ---
 
@@ -346,46 +377,56 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre une image et un conteneur**
+L' image est un modèle construit par le Dockerfile, stocké en couches qui décrit le système de fichiers et la commande à exécuter, tandis que le conteneur est une instance en cours d'exécution de cette image
 
 **2\. Rôle d'un volume et exemple de donnée à y placer**
+Un volume est un espace de stockage géré par Docker et indépendant du cycle de vie du conteneur par exemple la base de donnée
 
 **3\. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
+Car Docker met en cache les couches et dès qu'il voit que quelque chose à été modifiée sur les fichiers concrnés par cette couche il la recalcule ce qui augmentent la durée de la construction
 
 **4\. Pourquoi lire la configuration dans les variables d'environnement ?**
+Pour que la même image fonctionne dans tous les environnements (dev, test, prod) avec des paramètres différents sans rebuild
 
 **5\. À quoi sert un fichier `.dockerignore` ?**
+À exclure du contexte de build les fichiers dans le .dockerignore
 
 **6\. Un avantage et une limite de Docker pour un projet d'étudiant**
+Le projet tourne à l'identique sur toutes les machines(pas de cela marche dans mon PC)
+La taille des images peuvent être très volumineux 
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** : 1\. 2\. 3\.  
+- **Une notion maintenant claire** :  différence entre image et conteneur, principe du build de l'application 
+- **Une notion encore floue** :  les volumes
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  docker run --rm -v "$(pwd)":/app -w /app php:8.3-cli php tests/modeles.php
+- **Part du travail assistée par l'IA** (estimation en %) :  45 %
+- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** : 
+  1\. SQLite lit un fichier en local 
+  2\. Sur SQLite un seul utilisateur peut lire et écrire dans la base de donnée tandis que sur postgres il y a plusieurs utilisateurs
+  3\.  SQLite facile à sauvegarder car tous est dans un seul fichier
 - **Question à poser en début de séance 7** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-| :---- | :---- | :---- | :---- | :---- |
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                               | 1   | 2   | 3   | 4   |
+| :------------------------------------------------------- | :-- | :-- | :-- | :-- |
+| Lancer et arrêter un conteneur                           | ☐   | ☐   | x   | ☐   |
+| Lire un `Dockerfile`                                     | ☐   | ☐   | x   | ☐   |
+| Écrire un fichier Docker Compose                         | ☐   | x   | ☐   | ☐   |
+| Utiliser un volume pour conserver des données            | ☐   | x   | ☐   | ☐   |
+| Configurer une application par variables d'environnement | ☐   | ☐   | x   | ☐   |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public  
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-06/` du dépôt public  
 - [ ] Captures dans `journal/seance-06/captures/`  
 - [ ] Sources placées dans `seance-06/`, commits poussés  
 - [ ] Tag `seance-06` créé et poussé

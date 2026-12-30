@@ -1,0 +1,350 @@
+# Journal de la séance 6 : Docker
+
+|                                  |                                                  |
+| :------------------------------- | :----------------------------------------------- |
+| **Numéro ETU**                   | ETU003193                                        |
+| **Nom et prénom**                | RANDRIANOROSON Mitanasoa Maharavo                |
+| **Date**                         | 30 décembre 2026                                 |
+| **Durée réelle**                 |                                                  |
+| **Dépôt public**                 | https://github.com/maharavo1rdn/m1-pret-materiel |
+| **Chemin de ce journal**         | `journal/seance-06/journal-seance-06.md`         |
+| **Dernier commit**               |                                                  |
+| **Système et version de Docker** | Ubuntu 24, docker 29.4.1,                        |
+
+---
+
+## 1\. Avant de commencer (3 min)
+
+Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
+
+| Compétence                                               | 1   | 2   | 3   | 4   |
+| :------------------------------------------------------- | :-- | :-- | :-- | :-- |
+| Lancer et arrêter un conteneur                           | ☐   | x   | ☐   | ☐   |
+| Lire un `Dockerfile`                                     | ☐   | ☐   | x   | ☐   |
+| Écrire un fichier Docker Compose                         | x   | ☐   | ☐   | ☐   |
+| Utiliser un volume pour conserver des données            | x   | ☐   | ☐   | ☐   |
+| Configurer une application par variables d'environnement | ☐   | x   | ☐   | ☐   |
+
+Notez le résultat de `docker --version` et de `docker run hello-world`, ou le message d'erreur exact en cas d'échec.
+```bash
+docker --version
+Docker version 29.4.1, build 055a478
+#créer un conteneur à partir de l'image hello-world(la télécharge s'il n'existe pas encore)
+docker run --rm hello-world
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+ 
+ # créer un conteneur à partir de l'image php:8.3-cli(la télecharge s'il n'existe pas encore) et lance la commande php -v pour savoir la version de php et supprime automatiquement le conteneur dès qu'il s'arrête. 
+docker run --rm php:8.3-cli php -v 
+Unable to find image 'php:8.3-cli' locally
+8.3-cli: Pulling from library/php
+7f268cb208f4: Pull complete 
+95e67d9a68c4: Pull complete 
+0c512769c254: Pull complete 
+57f08b5e6e72: Pull complete 
+f6cd98373707: Pull complete 
+03387bf029d0: Pull complete 
+b07f20d7dfa7: Pull complete 
+2353db6fb655: Pull complete 
+729e5e614fa5: Pull complete 
+fd426132cc46: Pull complete 
+Digest: sha256:19b402dd653a148ab6f93d2d7e001d17dab084563d6236c357539e105947e6be
+Status: Downloaded newer image for php:8.3-cli
+PHP 8.3.38 (cli) (built: Dec 19 2026 02:27:54) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.3.38, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.38, Copyright (c), by Zend Technologies
+    
+docker run --rm php:8.3-cli php -m
+#créer un conteneur à partir de l'image php:8.3-cli(la télecharge s'il n'existe pas encore) et lance la commande php -m pour lister les modules installés dans php et supprime automatiquement le conteneur dès qu'il s'arrête.
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+hash
+iconv
+json
+libxml
+mbstring
+mysqlnd
+openssl
+pcre
+PDO
+pdo_sqlite
+Phar
+posix
+random
+readline
+Reflection
+session
+SimpleXML
+sodium
+SPL
+sqlite3
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zlib
+
+[Zend Modules]
+Zend OPcache
+
+docker images
+# liste de tous les images
+                                                                                                                                                                            i Info →   U  In Use
+IMAGE                                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+01-tp-php-mysql-docker-web:latest            cec34b1b943e        706MB          175MB        
+2-crud-app:latest                            dc5f01599ae7        975MB          241MB        
+4-optmisiation_e-commerce-web:latest         f73873129e1f        513MB          130MB        
+actualite-web:latest                         98749b9c3ba0        990MB          235MB        
+apache/airflow:2.10.5-python3.12             6499a680a934       2.13GB          434MB        
+apirestetudiant-frontend:latest              bf58be0f9ea3       81.5MB         23.1MB        
+apirestetudiant-spring-app:latest            1617627e3479        724MB          240MB        
+backend-app:latest                           e84d47659256       1.71GB          418MB        
+chesspongejb-wildfly:latest                  7e472c32c05b       1.29GB          474MB        
+chessponggameserver-gameserver:latest        a59815b79134        277MB         77.3MB        
+clouds5-app:latest                           09a2b6c1a114       1.92GB          456MB        
+clouds5-frontend:latest                      c3a658d45a24         96MB         26.7MB        
+deviseejb-wildfly-ejb:latest                 9f983a8dccc5       1.31GB          482MB        
+deviseejb-wildfly:latest                     475ea958256d       1.28GB          470MB        
+docker/welcome-to-docker:latest              c4d56c24da4f       22.2MB         6.03MB        
+eclipse-temurin:17-jdk                       7ae04083f881        634MB          198MB        
+hello-world:latest                           54e66cc1dd1f       20.3kB         3.96kB    U   
+jboss/wildfly:latest                         35320abafdec       1.17GB          401MB        
+job_airflow-backend:latest                   5b35b46e5d43        287MB         68.6MB        
+job_airflow-frontend:latest                  6e9047473943        553MB          114MB        
+maptiler/tileserver-gl:latest                0472aa881c99       1.66GB          380MB        
+mcr.microsoft.com/dotnet/sdk:8.0             8f710c2f7f3e        1.2GB          316MB        
+mcr.microsoft.com/mssql/server:2022-latest   ba4c8329f48f        593MB          593MB        
+mongo:7                                      82db6c6c8103       1.13GB          280MB        
+my-app-app:latest                            981c406b311d        975MB          241MB        
+my-app:latest                                3c2c1ff237cd        815MB          199MB        
+mysql:5.6                                    20575ecebe62        422MB          103MB        
+mysql:8                                      6e60ad6d61d8       1.07GB          237MB        
+mysql:8.0                                    64756cc92f70       1.07GB          232MB        
+nginx:1.25                                   a484819eb602        273MB           71MB        
+nginx:latest                                 553f64aecdc3        225MB         59.8MB        
+node:latest                                  6d362f0df704       1.62GB          406MB        
+php:8.1-apache                               6086751dcb33        706MB          175MB        
+php:8.3-cli                                  19b402dd653a        743MB          181MB        
+postgres:15-alpine                           1d1095b05031        392MB          109MB        
+postgres:16-alpine                           16bc17c64a57        395MB          110MB        
+restmongo-restmongo:latest                   5c7f94b81eab        694MB          226MB        
+wildfly-ejb-app:latest                       b17c5ba3f345       1.17GB          401MB      
+
+docker ps -a
+# liste des conteneurs arrêtés
+CONTAINER ID   IMAGE                                        COMMAND                  CREATED        STATUS                      PORTS     NAMES
+0bf774164d56   hello-world                                  "/hello"                 22 hours ago   Exited (0) 22 hours ago               zen_lehmann
+026ed6956a84   mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/laun…"   3 months ago   Exited (137) 3 months ago             sqlserver2022
+ 
+ docker run --rm -v "$(pwd)":/app -w /app composer:2 install
+Composer could not detect the root package (etu003193/pret-materiel) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 1 install, 0 updates, 0 removals
+  - Downloading flightphp/core (v3.19.6)
+  - Installing flightphp/core (v3.19.6): Extracting archive
+Generating autoload files
+
+docker run --rm -v "$(pwd)":/app -w /app php:8.3-cli php tests/modeles.php
+OK      tous() retourne les 4 équipements du schéma
+OK      tous('Vidéoprojecteur') retourne 1 équipement
+OK      tous(' OR '1'='1) retourne 0 équipement
+OK      trouver(1) retourne l'équipement VP-001
+OK      trouver(999999) retourne null
+OK      disponibles() retourne 2 équipements (VP-001, RP-003)
+OK      valider() accepte un cas valide
+OK      valider() rejette un email invalide
+OK      valider() rejette un équipement déjà prêté (PC-014)
+OK      validerRetour() échec date retour > 14 jours
+OK      enregistrer() réussit sur VP-001 disponible
+OK      enregistrer() passe l'équipement à 'Prêté'
+OK      rendre() réussit sur le prêt en cours de VP-001
+OK      rendre() remet l'équipement à 'Disponible'
+
+✅ Tous les tests passent.
+```
+
+
+---
+
+## 2\. Journal des étapes
+
+| Heure | Partie | Actions réalisées       | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :---------------------- | :-------------------- | :--------------- |
+| 13h   | 1      | exécution des commandes |                       |                  |
+|       | 2      |                         |                       |                  |
+|       | 3      |                         |                       |                  |
+|       | 4      |                         |                       |                  |
+|       | 5      |                         |                       |                  |
+|       | 6      |                         |                       |                  |
+
+### Questions posées par le TP
+
+**Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
+
+> Réponse : --rm signifie supprimer automatiquement le container dès qu'il s'arrête
+> `-v` (_volume_) relie un dossier de ta machine (l'hôte) à un dossier du conteneur — les fichiers sont **partagés en temps réel** entre les deux : ce que le conteneur écrit apparaît sur ta machine, et inversement.
+> Le conteneur embarque sa propre version de PHP (celle de l'image `composer:2` ou `php:8.3-cli`) dans un système de fichiers isolé . Il n'utilise pas le PHP de la machine hôte. Les deux versions coexistent sans conflit, chacune dans son environnement
+
+**Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
+
+> Réponse : 
+
+**Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
+
+> Réponse :
+
+**Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
+
+> Réponse :
+
+**Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
+
+> Réponse :
+
+---
+
+## 3\. Vérifications de l'application conteneurisée
+
+| Test                                                                             | Résultat observé | Conforme à l'attendu ? |
+| :------------------------------------------------------------------------------- | :--------------- | :--------------------- |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` |                  |                        |
+| Logs du premier démarrage : création de la base                                  |                  |                        |
+| Logs d'un second démarrage : pas de recréation                                   |                  |                        |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ?    |                  |                        |
+| `docker compose down -v` puis `docker compose up` : état de la base              |                  |                        |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`)               |                  |                        |
+| `php tests/modeles.php` sur la machine hôte                                      |                  |                        |
+
+---
+
+## 4\. Expériences A et B (parties 4 et 5\)
+
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  
+- **Expérience B : durée de la 2e construction sans modification** :  
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
+- **Expérience B : taille de l'image et couche la plus lourde** :
+
+---
+
+## 5\. Journal IA
+
+Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
+
+### Échange n° 1
+
+- **Partie / niveau** :  partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :  10 minuts
+- **Prompt envoyé** :  à quoi sert l'option --rm et -v ?
+- **Réponse retenue (résumé)** :  **`--rm`** supprime automatiquement le conteneur dès qu'il s'arrête — sans lui, le conteneur reste en `Exited` dans `docker ps -a` et il faut `docker rm` à la main. **`-v <hôte>:<conteneur>`** monte un dossier de la machine hôte dans le conteneur : les fichiers sont partagés en temps réel. Combiné avec **`-w /app`** (répertoire de travail), `docker run --rm -v "$(pwd)":/app -w /app composer:2 install` exécute `composer install` dans un conteneur isolé mais installe `vendor/` dans ton dossier local → tu récupères les dépendances chez toi sans installer PHP/Composer sur ta machine.
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  test
+- **Apprentissage (une phrase, avec vos mots)** : `rm` nettoie le conteneur après usage, `-v` relie un dossier de la machine au conteneur (les fichiers circulent dans les deux sens) — combinés avec `-w`, ils permettent de faire tourner un outil (Composer, PHP…) dans un conteneur isolé **tout en écrivant le résultat chez soi**.
+
+### Échange n° 2
+
+- **Partie / niveau** :  
+- **Essai seul avant le prompt (durée, résultat)** :  
+- **Prompt envoyé** :  
+- **Réponse retenue (résumé)** :  
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  
+- **Apprentissage (une phrase, avec vos mots)** :
+
+*(Dupliquez le bloc autant de fois que nécessaire.)*
+
+---
+
+## 6\. Erreurs et corrections
+
+Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
+
+| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
+| :---- | :---- | :---- | :---- |
+|  |  |  |  |
+
+---
+
+## 7\. Défi de niveau 3 (si réalisé)
+
+- **Défi choisi** (A, B, C ou D) :  
+- **Démarche suivie** :  
+- **Résultat** (captures dans `journal/seance-06/captures/`) :  
+- **Limites constatées** :
+
+---
+
+## 8\. Auto-évaluation finale (sans IA, de mémoire)
+
+**1\. Différence entre une image et un conteneur**
+
+**2\. Rôle d'un volume et exemple de donnée à y placer**
+
+**3\. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
+
+**4\. Pourquoi lire la configuration dans les variables d'environnement ?**
+
+**5\. À quoi sert un fichier `.dockerignore` ?**
+
+**6\. Un avantage et une limite de Docker pour un projet d'étudiant**
+
+---
+
+## 9\. Bilan
+
+- **Une notion maintenant claire** :  
+- **Une notion encore floue** :  
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** : 1\. 2\. 3\.  
+- **Question à poser en début de séance 7** :
+
+### Niveau perçu après la séance
+
+| Compétence | 1 | 2 | 3 | 4 |
+| :---- | :---- | :---- | :---- | :---- |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+
+---
+
+## 10\. Liste de contrôle avant rendu
+
+- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
+- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
+- [ ] Numéro ETU renseigné en tête de journal  
+- [ ] Journal placé dans `journal/seance-06/` du dépôt public  
+- [ ] Captures dans `journal/seance-06/captures/`  
+- [ ] Sources placées dans `seance-06/`, commits poussés  
+- [ ] Tag `seance-06` créé et poussé

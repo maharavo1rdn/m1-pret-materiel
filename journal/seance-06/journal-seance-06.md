@@ -197,14 +197,14 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 ## 2\. Journal des étapes
 
-| Heure | Partie | Actions réalisées       | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :---------------------- | :-------------------- | :--------------- |
-| 13h   | 1      | exécution des commandes |                       |                  |
-|       | 2      |                         |                       |                  |
-|       | 3      |                         |                       |                  |
-|       | 4      |                         |                       |                  |
-|       | 5      |                         |                       |                  |
-|       | 6      |                         |                       |                  |
+| Heure | Partie | Actions réalisées                                             | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :------------------------------------------------------------ | :-------------------- | :--------------- |
+| 13h   | 1      | exécution des commandes                                       |                       |                  |
+| 14h   | 2      | configuration du fichier Dockerfile et build de l'application |                       |                  |
+|       | 3      |                                                               |                       |                  |
+|       | 4      |                                                               |                       |                  |
+|       | 5      |                                                               |                       |                  |
+|       | 6      |                                                               |                       |                  |
 
 ### Questions posées par le TP
 
@@ -216,7 +216,9 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse : 
+> Réponse : Car ce sont les fichiers qui contiennent les dépendances que le projet a besoin pour fonctionner, donc il faut télécharger les dépendances avant de lancer le projet et les mettre en cache
+> Les dépendances et les images ne sont plus téléchargés car Docker les a mis en cache
+> Pour éviter d'exposer des fichiers sensibles et que le client voient juste index.php et rien d'autres comme dans les autres séances
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 

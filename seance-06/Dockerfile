@@ -4,7 +4,7 @@ FROM php:8.3-apache
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 COPY docker/apache.conf /etc/apache2/conf-available/application.conf
-RUN a2enconf ___
+RUN a2enconf application
 
 
 RUN apt-get update \
@@ -17,7 +17,7 @@ WORKDIR /var/www/html
 
 
 COPY composer.json composer.lock ./
-RUN composer ___ --no-dev --no-scripts --no-autoloader --prefer-dist
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
 
 
 COPY . .
@@ -31,5 +31,5 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 
 EXPOSE 8080
-ENTRYPOINT ["___"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["apache2-foreground"]

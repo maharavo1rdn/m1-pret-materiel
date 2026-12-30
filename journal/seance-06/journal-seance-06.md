@@ -202,8 +202,8 @@ OK      rendre() remet l'équipement à 'Disponible'
 | 13h   | 1      | exécution des commandes                                                    |                       |                  |
 | 14h   | 2      | configuration du fichier Dockerfile et build de l'application              |                       |                  |
 | 15h   | 3      | ajout du fichier docker-compose.yml et modification des fichiers concernés |                       |                  |
-|       | 4      |                                                                            |                       |                  |
-|       | 5      |                                                                            |                       |                  |
+| 16h   | 4      | test des commandes docker compose down et docker compose down -v           |                       |                  |
+| 1615  | 5      |                                                                            |                       |                  |
 |       | 6      |                                                                            |                       |                  |
 
 ### Questions posées par le TP
@@ -228,7 +228,27 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : 
+> ```bash
+> docker volume inspect seance-06_donnees
+> [
+>     {
+>         "CreatedAt": "2026-12-30T13:17:01Z",
+>         "Driver": "local",
+>         "Labels": {
+>             "com.docker.compose.config-hash": "aeec088c9ae899ace265c4bea5ab064bd630a7a276d96922be97c0b30d83edd2",
+>             "com.docker.compose.project": "seance-06",
+>             "com.docker.compose.version": "2.39.2",
+>             "com.docker.compose.volume": "donnees"
+>         },
+>         "Mountpoint": "/var/lib/docker/volumes/seance-06_donnees/_data",
+>         "Name": "seance-06_donnees",
+>         "Options": null,
+>         "Scope": "local"
+>     }
+> ]```
+> La base de données et les fichiers de configurations s'il en existe méritent d'être dans des volumes 
+> 
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -252,7 +272,7 @@ OK      rendre() remet l'équipement à 'Disponible'
 
 ## 4\. Expériences A et B (parties 4 et 5\)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  avec volume  `down` le prêt existe encore mais  avec `down -v` le prêt n'est plus là car le volume a été supprimé
 - **Expérience B : durée de la 2e construction sans modification** :  
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
 - **Expérience B : taille de l'image et couche la plus lourde** :
